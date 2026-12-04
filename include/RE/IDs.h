@@ -230,6 +230,8 @@ namespace RE::ID
 
 	namespace BGSSaveLoadGame
 	{
+		// Reads a packed three-byte reference while the save's remap tables are live.
+		inline constexpr REL::ID DecodeSaveReference{ 98804 };
 		// Re-derived + runtime-verified on 1.16.244 (2026-06-13). The old
 		// comment-trail guesses 147515/147564 are dead on .244 (147515 is a
 		// 3-instruction stub, 147564 an unrelated fn at 0x142bf3670).
@@ -240,7 +242,9 @@ namespace RE::ID
 	namespace BGSSaveLoadManager
 	{
 		inline constexpr REL::ID IsLoadingAllowed{ 98657 };
-		inline constexpr REL::ID DeleteSaveFile{ 0 };          // 147844
+		inline constexpr REL::ID DeleteSaveFile{ 98620 };
+		inline constexpr REL::ID ProcessQueuedTasks{ 98691 };  // per-frame request pump
+		inline constexpr REL::ID SaveGame{ 98622 };            // synchronous save called by the pump
 		inline constexpr REL::ID QueueBuildSaveGameList{ 0 };  // 147900
 		inline constexpr REL::ID QueueSaveLoadTask{ 0 };       // 1536882
 		inline constexpr REL::ID Singleton{ 883588 };

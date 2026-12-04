@@ -56,7 +56,6 @@ namespace RE
 		enum Flag : std::uint32_t
 		{
 			Flag9 = 1 << 9,
-			Flag10 = 1 << 10,
 			Flag18 = 1 << 18,
 			Flag25 = 1 << 25,
 
@@ -72,6 +71,8 @@ namespace RE
 			kBlocksLowerMenuInput = 1 << 4,   // static: forces input handled before dispatch reaches lower menus; see docs/imenu.md
 			kAdvancesMovie = 1 << 6,           // proven: UI_AdvanceActiveMenus advance gate (runtime "advance this movie now")
 			kModal = 1 << 8,                   // topmost application-modal selector (UI_SelectTopModalMenu 0x14253f580); input blocking uses bit 4
+			kAllowsSaving = 1 << 10,           // excludes this menu from UI::saveBlockingMenuCount
+			Flag10 = kAllowsSaving,
 			kAdvancesUnderPauseMenu = 1 << 15, // proven: UI_AdvanceActiveMenus advances this menu even while PauseMenu is up
 			kFreezeFrameLatch = 1 << 27,       // RENAMED 2026-07-02 (was kPausesGame — wrong: it does NOT pause the sim; live-proven
 			                                   // latch set with the calendar still advancing). Freeze-frame/letterbox latch ONLY,

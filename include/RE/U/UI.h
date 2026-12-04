@@ -160,7 +160,9 @@ namespace RE
 		std::uint32_t                   pauseRequestCount; // 4B4 — # of open menus requesting the sim pause (flag bit 1);
 		                                                   //       mutated ONLY via ModifyMenuPauseCounter (130472); read by the
 		                                                   //       per-frame Main+0x448 recompute. Live-proven 2026-07-02.
-		std::uint8_t                    pad4B8[0x28];    // 4B8
+		std::uint8_t                    pad4B8[0x10];    // 4B8
+		std::uint32_t                   saveBlockingMenuCount;  // 4C8
+		std::uint8_t                    pad4CC[0x14];    // 4CC
 		std::uint64_t                   unk4E0;          // 4E0
 		std::uint64_t                   unk4E8;          // 4E8
 		float                           unk4F0;          // 4F0
@@ -179,6 +181,7 @@ namespace RE
 	static_assert(offsetof(UI, menusToAdvance) == 0x440);
 	static_assert(offsetof(UI, menuMap) == 0x470);
 	static_assert(offsetof(UI, pauseRequestCount) == 0x4B4);
+	static_assert(offsetof(UI, saveBlockingMenuCount) == 0x4C8);
 	static_assert(offsetof(UI, advanceDelta) == 0x4F4);
 	static_assert(offsetof(UI, unk500) == 0x500);
 	static_assert(offsetof(UI, unk538) == 0x538);
