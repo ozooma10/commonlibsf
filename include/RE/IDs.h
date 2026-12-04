@@ -359,6 +359,11 @@ namespace RE::ID
 		inline constexpr REL::ID Singleton{ 937644 };
 	}
 
+	namespace BSInputEventQueue
+	{
+		inline constexpr REL::ID AppendEvent{ 124084 };  // links a queue-owned event and translates it under the write lock
+	}
+
 	namespace BSInputEventSingleUser
 	{
 		inline constexpr REL::ID PerformInputProcessing{ 88658 };
@@ -933,6 +938,7 @@ namespace RE::ID
 		inline constexpr REL::ID ApplyCustomMappings{ 124127 };
 		inline constexpr REL::ID LoadCustomMappings{ 124129 };
 		inline constexpr REL::ID ValidateMapping{ 124132 };
+		inline constexpr REL::ID TranslateEvent{ 124140 };
 	}
 
 	namespace ControlsRemappedEvent

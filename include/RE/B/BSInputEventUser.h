@@ -94,6 +94,31 @@ namespace RE
 	};
 	static_assert(sizeof(IDEvent) == 0x38);
 
+	class MouseMoveEvent : public IDEvent
+	{
+	public:
+		SF_RTTI_VTABLE(MouseMoveEvent);
+
+		std::int32_t deltaX;  // 38
+		std::int32_t deltaY;  // 3C
+	};
+	static_assert(offsetof(MouseMoveEvent, deltaX) == 0x38);
+	static_assert(offsetof(MouseMoveEvent, deltaY) == 0x3C);
+	static_assert(sizeof(MouseMoveEvent) == 0x40);
+
+	class ThumbstickEvent : public IDEvent
+	{
+	public:
+		SF_RTTI_VTABLE(ThumbstickEvent);
+
+		float     x;           // 38
+		float     y;           // 3C
+		std::byte unk40[8];    // 40
+	};
+	static_assert(offsetof(ThumbstickEvent, x) == 0x38);
+	static_assert(offsetof(ThumbstickEvent, y) == 0x3C);
+	static_assert(sizeof(ThumbstickEvent) == 0x48);
+
 	class ICanBeChorded
 	{
 	public:

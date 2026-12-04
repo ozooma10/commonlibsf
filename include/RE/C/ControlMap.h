@@ -101,6 +101,9 @@ namespace RE
 
 		void ResolveLinkedMappings();
 
+		// Called during input queue insertion. The engine updates the borrowed event in place.
+		void TranslateEvent(InputEvent* a_event);
+
 		[[nodiscard]] static ControlMap* GetSingleton()
 		{
 			static REL::Relocation<ControlMap**> singleton{ ID::ControlMap::Singleton };
