@@ -9,16 +9,15 @@
 //   * AnimationClipDataSingleton::ResolveClipForKey (ID 123641) and its exact 5-arg signature,
 //   * the +0x98 clip hashmap quad (map@0x98 / entries@0xa8 / end@0xb0 / lock@0xc8).
 // What is NOT yet audited (-> the TODOs / `[candidate]` members below): the full struct layout
-//   (everything 0x00..0x98, the secondary maps at 0x28/0x60/0x70, the loader map at 0x88, the
-//   ClipDescriptor struct, the exact BSTScatterTable template, and sizeof()).
+//   (the base subobjects, the ClipDescriptor struct, the exact BSTScatterTable template, and sizeof()).
 //
 // Architecture (full narrative + evidence):
 //   OSF RE/Investigations/Requests/2026-06-15-clip-selection-consumption-gate.md  and the
 //   tools/ghidra/context_repo/modules/engine.animation_graphs.json note
 //   "Clip-binding consumption gate CLOSED ...".
 //
-//   * Clip SELECTION (which tag) is read LIVE from the .agx graph node TagName (loose-overridable).
-//   * Clip PATH resolves at GRAPH BIND (weapon equip), then is CACHED, via ResolveClipForKey below.
+//   * The graph selects the authored tag at build time. Forcing ResolveClipForKey to miss during
+//     cold binds left playback intact. This singleton indexes animationoffsets metadata.
 //   * The +0x98 map is a `uint64-hash -> ClipDescriptor*` hashmap keyed by the animationoffsets /
 //     animationfiledata FILENAME HASH: low dword == crc32(graph_path) (e.g. 0x872B8B8E for
 //     Player_Gun.agx), high dword == an opaque per-variant discriminator. It is BUILT FROM THE BASE
@@ -29,7 +28,7 @@
 //   * SubgraphAndOffsetDBData::slot0  ID 123661 (0x1422bbf80) — queries the SAME +0x98 map by hash.
 //   * find-helper                     ID 37921  (0x1403499f0) — CRC over the 64-bit key via byte-table
 //                                     DAT_144d58d70 (a uint64 scatter-find, NOT a BSFixedString find).
-//   * directory loader                ID 123640 (0x1422b5e20) — populates the loader map (+0x88).
+//   * directory loader                ID 123640 (0x1422b5e20).
 //   * map inserter                    ID 123666 (0x1422bc3b0).
 //   * lock acquire / release          0x1422cc350 / 0x1422cc3d0  (on +0xc8 / +0x60-area locks).
 //   * the singleton is a BSTSingletonSDM<...> static-buffer singleton (per CLSF RTTI IDs
@@ -65,7 +64,7 @@ namespace RE
 		static_assert(sizeof(ResolveResult) == 0x10);
 
 		// [PROVEN — Ghidra FUN_1422b61e0 + runtime hook ran clean with this exact 5-arg signature]
-		// AddrLib ID 123641 (VA 0x1422b61e0). Resolves clip data for a key at GRAPH BIND, then caches.
+		// AddrLib ID 123641 (VA 0x1422b61e0). Looks up the descriptor in the animationoffsets index.
 		//   a_keyPtr  : `uint64*` — *a_keyPtr is the animationoffsets graph-variant filename hash.
 		//   a_selector: opaque — picks a variant via the +0x28 map (FUN_140320770).
 		//   a_prev    : opaque — previous/contextual result (refcount-swapped on the +0x10 field).
@@ -100,9 +99,13 @@ namespace RE
 			Entry*        entries;   // 10 — array[capacity]
 			std::uint64_t capacity;  // 18 — power of 2; also the miss sentinel the find returns
 			std::uint32_t count20;   // 20 — live count (clip map: 1701)
+			std::byte     pad24[4];  // 24
 			std::uint32_t count28;   // 28 — live count (clip map: 2953)
+			std::byte     pad2C[4];  // 2C
 			std::byte     lock[0x8]; // 30 — embedded lock (acquire 0x1422cc350 / release 0x1422cc3d0)
 		};
+		static_assert(offsetof(LockedScatterTable, count28) == 0x28);
+		static_assert(offsetof(LockedScatterTable, lock) == 0x30);
 		static_assert(sizeof(LockedScatterTable) == 0x38);
 
 		// [AUDITED 2026-06-16] Object = *(REL::ID(938037)) = img+0x621AC00, a BSTSingletonSDMOpStaticBuffer

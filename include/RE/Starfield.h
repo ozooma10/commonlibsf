@@ -16,6 +16,7 @@
 #include "RE/A/ActorValueStorage.h"
 #include "RE/A/ActorValues.h"
 #include "RE/A/AlchemyItem.h"
+#include "RE/A/AnimationNodeInstance.h"
 #include "RE/A/Array.h"
 #include "RE/A/ArrowProjectile.h"
 #include "RE/B/BGSAcousticSpace.h"
