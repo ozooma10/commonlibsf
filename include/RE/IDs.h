@@ -61,7 +61,8 @@ namespace RE::ID
 		inline constexpr REL::ID UnloadBank{ 150434 };
 		inline constexpr REL::ID SetPosition{ 150420 };
 		inline constexpr REL::ID ExecuteActionOnPlayingID{ 150360 };  // stop/pause/etc one voice by AkPlayingID
-		inline constexpr REL::ID StopAll{ 150401 };                   // stop every voice on an AkGameObjectID
+		inline constexpr REL::ID RegisterGameObj{ 150401 };
+		inline constexpr REL::ID UnregisterGameObj{ 150436 };
 	}
 
 	namespace ActorValue
