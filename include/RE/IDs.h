@@ -1661,6 +1661,14 @@ namespace RE::ID
 		inline constexpr REL::ID ToEulerAnglesXYZ{ 0 };  // 210095
 	}
 
+	namespace Pathing
+	{
+		inline constexpr REL::ID CreatePathingLocation{ 71889 };  // acquires the location's pathing-space reference
+		inline constexpr REL::ID FindTriangleForLocation{ 133636 };
+		inline constexpr REL::ID Manager{ 937453 };
+		inline constexpr REL::ID RebaseOffsetTable{ 944493 };
+	}
+
 	namespace PauseMenu
 	{
 		inline constexpr REL::ID RebuildActionList{ 93641 };
@@ -2799,6 +2807,7 @@ namespace RE::ID
 		inline constexpr REL::ID GetLinkedRef{ 0 };  // 107578
 		inline constexpr REL::ID GetLock{ 0 };       // 107581
 		inline constexpr REL::ID GetParentWorldSpace{ 63417 };
+		inline constexpr REL::ID GetPathingPosition{ 63394 };
 		inline constexpr REL::ID GetScale{ 0 };  // 106658
 		inline constexpr REL::ID GetSpaceship{ 119881 };
 		inline constexpr REL::ID GetSpaceshipParentDock{ 0 };  // 174134
