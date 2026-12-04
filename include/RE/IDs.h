@@ -333,6 +333,11 @@ namespace RE::ID
 		inline constexpr REL::ID EyeColorCategory{ 886315 };
 	}
 
+	namespace BSGeometry
+	{
+		inline constexpr REL::ID SetMaterial{ 147289 };
+	}
+
 	namespace BSInputEnableLayer
 	{
 		inline constexpr REL::ID DecRef{ 45194 };  // engine release: dec m_refCount; 2->1 LayerFreed, 1->0 free object
@@ -422,6 +427,11 @@ namespace RE::ID
 		inline constexpr REL::ID LockWrite{ 123863 };
 		inline constexpr REL::ID UnlockRead{ 36021 };
 		inline constexpr REL::ID UnlockWrite{ 35983 };
+	}
+
+	namespace BSResource
+	{
+		inline constexpr REL::ID MakeIDFromPath{ 137049 };
 	}
 
 	namespace BSResourceNiBinaryStream
@@ -1444,6 +1454,11 @@ namespace RE::ID
 		inline constexpr REL::ID WorldRoot{ 0 };  // 887308
 		inline constexpr REL::ID InitializeInputSingletons{ 99490 };
 		inline constexpr REL::ID ShutdownInputSingletons{ 99491 };
+	}
+
+	namespace MaterialDB
+	{
+		inline constexpr REL::ID FindMaterialID{ 129165 };
 	}
 
 	namespace MenuControls
