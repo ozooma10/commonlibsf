@@ -293,6 +293,8 @@ namespace RE::ID
 
 	namespace BSGalaxy
 	{
+		// Returns a borrowed SatelliteCSVData row within the caller's ComponentDB guard.
+		inline constexpr REL::ID LookupSatelliteRow{ 124799 };
 		inline constexpr REL::ID GetBodyFormID{ 124772 };
 		inline constexpr REL::ID GetKnowledgeManager{ 126578 };
 		inline constexpr REL::ID GetNumericSystemID{ 124767 };
@@ -2238,6 +2240,15 @@ namespace RE::ID
 	namespace ShipHud_UpdateTargetPanelRect
 	{
 		inline constexpr REL::ID GetEventSource{ 0 };  // 141821
+	}
+
+	namespace ShipCruise
+	{
+		inline constexpr REL::ID CanActivate{ 1016255 };
+		inline constexpr REL::ID CurrentCourse{ 1141339 };
+		inline constexpr REL::ID IsActive{ 1016812 };
+		inline constexpr REL::ID SetCourse{ 1016246 };
+		inline constexpr REL::ID Start{ 1016257 };
 	}
 
 	namespace ShipHudTarget

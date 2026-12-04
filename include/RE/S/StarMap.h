@@ -66,6 +66,27 @@ namespace RE
 		}
 	};
 
+	class StarMap::SystemState
+	{
+	public:
+		inline static constexpr auto PRIMARY_VTABLE = VTABLE::StarMap__SystemState[0];
+
+		[[nodiscard]] TESFormID GetDisplayedSystem() const noexcept
+		{
+			TESFormID result;
+			std::memcpy(&result, reinterpret_cast<const std::byte*>(this) + 0xA10, sizeof(result));
+			return result;
+		}
+
+		// A station selection can identify a map marker or a cell.
+		[[nodiscard]] TESFormID GetSelectedIdentity() const noexcept
+		{
+			TESFormID result;
+			std::memcpy(&result, reinterpret_cast<const std::byte*>(this) + 0xA1C, sizeof(result));
+			return result;
+		}
+	};
+
 	class StarMap::Route
 	{
 	public:
@@ -130,9 +151,12 @@ namespace RE
 
 		[[nodiscard]] GalaxyState* GetGalaxyState() const noexcept
 		{
-			GalaxyState* result = nullptr;
-			std::memcpy(std::addressof(result), bytes() + 0x1240, sizeof(result));
-			return result;
+			return GetActiveState<GalaxyState>();
+		}
+
+		[[nodiscard]] SystemState* GetSystemState() const noexcept
+		{
+			return GetActiveState<SystemState>();
 		}
 
 		[[nodiscard]] Route* GetRoute() noexcept
@@ -146,6 +170,20 @@ namespace RE
 		}
 
 	private:
+		template <class T>
+		[[nodiscard]] T* GetActiveState() const noexcept
+		{
+			void* state;
+			std::memcpy(&state, bytes() + 0x1240, sizeof(state));
+			if (!state) {
+				return nullptr;
+			}
+			std::uintptr_t vtable;
+			std::memcpy(&vtable, state, sizeof(vtable));
+			static REL::Relocation<std::uintptr_t> expected{ T::PRIMARY_VTABLE };
+			return vtable == expected.address() ? static_cast<T*>(state) : nullptr;
+		}
+
 		[[nodiscard]] std::byte* bytes() noexcept
 		{
 			return reinterpret_cast<std::byte*>(this);
@@ -158,5 +196,6 @@ namespace RE
 	};
 
 	static_assert(StarMap::GalaxyState::PRIMARY_VTABLE.id() == 446425);
+	static_assert(StarMap::SystemState::PRIMARY_VTABLE.id() == 447180);
 	static_assert(StarMap::StarMapMenu::PRIMARY_VTABLE.id() == 446845);
 }

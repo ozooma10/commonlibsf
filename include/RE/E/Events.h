@@ -3404,6 +3404,7 @@ namespace RE
 		class GalaxyState;
 		class Route;
 		class StarMapMenu;
+		class SystemState;
 
 		struct PlanetTraitKnownEvent
 		{
