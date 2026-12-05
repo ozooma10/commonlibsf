@@ -19,18 +19,19 @@ namespace RE
 	struct EXTERIOR_DATA
 	{
 		// members
-		std::int32_t  cellX;  // 00
-		std::int32_t  cellY;  // 04
-		std::uint32_t unk08;  // 08
-		std::uint32_t unk0C;  // 0C
-		std::uint64_t unk10;  // 10
-		std::uint64_t unk18;  // 18
-		std::uint64_t unk20;  // 20
-		std::uint32_t unk28;  // 28
-		std::uint32_t unk2C;  // 2C
-		std::uint32_t unk30;  // 30
-		std::uint8_t  unk34;  // 34
+		std::int32_t  cellX;        // 00
+		std::int32_t  cellY;        // 04
+		std::uint32_t unk08;        // 08
+		std::uint32_t unk0C;        // 0C
+		std::uint64_t unk10;        // 10
+		std::uint64_t unk18;        // 18
+		std::uint32_t unk20;        // 20
+		NiPoint2      worldOrigin;  // 24
+		std::uint32_t unk2C;        // 2C
+		std::uint32_t unk30;        // 30
+		std::uint8_t  unk34;        // 34
 	};
+	static_assert(offsetof(EXTERIOR_DATA, worldOrigin) == 0x24);
 	static_assert(sizeof(EXTERIOR_DATA) == 0x38);
 
 	class TESObjectCELL :
@@ -114,29 +115,21 @@ namespace RE
 		}
 
 		// members
-		// Layout re-anchored on Starfield 1.16.244 against the engine's own cell-reference walker
-		// (the FindAllReferencesOfType native's per-cell ForEachReference): the loaded-refs array
-		// is at +0x80, its guard lock at +0x118, and the attach-state byte at +0x4F. The previous
-		// member block was authored against a 0x40 member start, but TESHandleForm (0x38) +
-		// TESFullName (0x10) place members at 0x48, so `references` compiled to +0x88 and read a
-		// torn pointer as its size (a silent always-empty walk) while `lock` guarded the wrong
-		// bytes. Members between the proven anchors keep their historical order but are unverified.
 		REX::TEnumSet<Flag, std::uint32_t>   cellFlags;       // 048
 		std::uint16_t                        cellGameFlags;   // 04C
 		std::uint8_t                         unk04E;          // 04E
-		REX::TEnum<CELL_STATE, std::uint8_t> cellState;       // 04F - engine reads the attached check here (== kAttached)
-		BSTSmartPointer<ExtraDataList>       extraDataList;   // 050 - unverified
-		CellData                             cellData;        // 058 - unverified
+		REX::TEnum<CELL_STATE, std::uint8_t> cellState;       // 04F
+		BSTSmartPointer<ExtraDataList>       extraDataList;   // 050
+		CellData                             cellData;        // 058
 		std::uint32_t                        unk060;          // 060
-		float                                unk064;          // 064
+		std::uint8_t                         unk064;          // 064
+		std::byte                            pad065[3];       // 065
 		float                                unk068;          // 068
 		float                                unk06C;          // 06C
-		std::uint8_t                         unk070;          // 070
-		std::uint8_t                         pad071;          // 071
-		std::uint16_t                        pad072;          // 072
+		float                                unk070;          // 070
 		std::uint32_t                        pad074;          // 074
 		std::uint64_t                        unk078;          // 078
-		BSTArray<NiPointer<TESObjectREFR>>   references;      // 080 - engine: size@80, data@88
+		BSTArray<NiPointer<TESObjectREFR>>   references;      // 080
 		std::uint64_t                        unk090;          // 090
 		std::uint64_t                        unk098;          // 098
 		std::uint64_t                        unk0A0;          // 0A0
@@ -156,17 +149,15 @@ namespace RE
 		std::uint64_t                        unk0F8;          // 0F8
 		std::uint64_t                        unk100;          // 100
 		std::uint64_t                        unk108;          // 108
-		TESWorldSpace*                       cellWorldspace;  // 110 - unverified
-		mutable BSReadWriteLock              lock;            // 118 - engine: read-acquire@118, release dec@11C
+		TESWorldSpace*                       cellWorldspace;  // 110
+		mutable BSReadWriteLock              lock;            // 118
 		std::uint64_t                        unk120;          // 120
 		std::uint64_t                        unk128;          // 128
 		std::uint64_t                        unk130;          // 130
-		std::uint64_t                        unk138;          // 138
-		std::uint64_t                        unk140;          // 140
-		std::uint64_t                        unk148;          // 148
+		std::uint32_t                        unk138;          // 138
 	};
 	static_assert(offsetof(TESObjectCELL, cellState) == 0x4F);
 	static_assert(offsetof(TESObjectCELL, references) == 0x80);
 	static_assert(offsetof(TESObjectCELL, lock) == 0x118);
-	static_assert(sizeof(TESObjectCELL) == 0x150);
+	static_assert(sizeof(TESObjectCELL) == 0x140);
 }

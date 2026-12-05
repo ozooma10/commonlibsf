@@ -1,9 +1,9 @@
 #pragma once
 
+#include "RE/B/BSContainer.h"
+#include "RE/B/BSLock.h"
 #include "RE/B/BSTEvent.h"
-#include "RE/T/TESObjectCELL.h"  // ForEachReferenceInRange fans out to per-cell walks
-
-#include <functional>
+#include "RE/N/NiSmartPointer.h"
 
 namespace RE
 {
@@ -12,9 +12,11 @@ namespace RE
 		class StreamOpenedEvent;
 	}
 
+	class NiPoint3A;
 	class Sky;
 	class TESActorBase;
 	class TESObjectCELL;
+	class TESObjectREFR;
 	class TESWorldSpace;
 
 	struct PositionPlayerEvent;
@@ -25,6 +27,16 @@ namespace RE
 	{
 	public:
 		SF_RTTI_VTABLE(TES);
+
+		struct GridCellEntry
+		{
+			std::byte      pad00[0x14];  // 00
+			std::uint32_t  state;        // 14
+			std::byte      pad18[0x18];  // 18
+			TESObjectCELL* cell;         // 30
+		};
+		static_assert(offsetof(GridCellEntry, state) == 0x14);
+		static_assert(offsetof(GridCellEntry, cell) == 0x30);
 
 		virtual ~TES();  // 00
 
@@ -40,6 +52,8 @@ namespace RE
 			return *singleton;
 		}
 
+		void ForEachReferenceInRange(const NiPoint3A& a_origin, float a_radius, std::function<BSContainer::ForEachResult(const NiPointer<TESObjectREFR>&)> a_callback) const;
+
 		std::uint16_t GetDeadCount(TESActorBase* a_actorBase)
 		{
 			using func_t = decltype(&TES::GetDeadCount);
@@ -47,67 +61,25 @@ namespace RE
 			return func(this, a_actorBase);
 		}
 
-		// Visit every loaded reference within a_radius of a_origin, spanning the whole loaded area:
-		// the current interior cell if there is one, otherwise every attached cell in the loaded
-		// exterior grid. This is what player->parentCell->ForEachReferenceInRange cannot do (a single
-		// cell misses neighbours). Callback returns kStop to end the walk within a cell.
-		void ForEachReferenceInRange(const NiPoint3A& a_origin, float a_radius,
-			std::function<BSContainer::ForEachResult(const NiPointer<TESObjectREFR>&)> a_callback) const
-		{
-			if (interiorCell) {
-				interiorCell->ForEachReferenceInRange(a_origin, a_radius, a_callback);
-				return;
-			}
-			// Exterior: mirror the engine's own ref-in-range grid walk (ID 46199 on 1.16.244).
-			// gridCells is an array of gridCellCount slot pointers; a slot exposes its state at
-			// slot+0x14 (skip unless loaded) and its TESObjectCELL* at slot+0x30. The null / state /
-			// attached guards below are exactly the engine's, so a bad slot is skipped, not dereffed.
-			if (gridCells) {
-				for (std::uint32_t i = 0; i < gridCellCount; ++i) {
-					const auto* slot = static_cast<const std::byte*>(gridCells[i]);
-					if (!slot) {
-						continue;
-					}
-					const std::uint32_t state = *reinterpret_cast<const std::uint32_t*>(slot + 0x14);
-					if ((((state & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) != 0) {
-						continue;  // slot not in a loaded state
-					}
-					auto* cell = *reinterpret_cast<TESObjectCELL* const*>(slot + 0x30);
-					if (cell && cell->IsAttached()) {
-						cell->ForEachReferenceInRange(a_origin, a_radius, a_callback);
-					}
-				}
-			}
-			// The engine's radius search walks one more bucket after the grid: the current
-			// worldspace's PERSISTENT cell (TESWorldSpace::GetPersistentCell, create-if-missing,
-			// exactly as the engine calls it). Persistent refs — notably player-built outpost
-			// furniture — live here, NOT in the visual grid cells, so skipping this bucket makes
-			// built furniture invisible to the walk.
-			if (worldSpace) {
-				using GetPersistentCellFn = TESObjectCELL* (*)(TESWorldSpace*, char);
-				static REL::Relocation<GetPersistentCellFn> getPersistentCell{ ID::TESWorldSpace::GetPersistentCell };
-				if (auto* persistent = getPersistentCell(worldSpace, 1)) {
-					persistent->ForEachReferenceInRange(a_origin, a_radius, a_callback);
-				}
-			}
-		}
-
 		// members
-		std::byte      pad010[0x20];  // 010
-		void**         gridCells;     // 030 - loaded exterior grid: array of slot ptrs (slot+0x30 -> TESObjectCELL, slot+0x14 = state)
-		std::byte      pad038[0x0C];  // 038
-		std::uint32_t  gridCellCount; // 044
-		std::byte      pad048[0xA0];  // 048
-		TESObjectCELL* interiorCell;  // 0E8
-		std::byte      pad0F0[0x50];  // 0F0
-		Sky*           sky;           // 140
-		std::byte      pad148[64];    // 148
-		TESWorldSpace* worldSpace;    // 188
-		void*          unk190;        // 190
+		std::byte               pad010[0x20];   // 010
+		GridCellEntry**         gridCells;      // 030
+		std::byte               pad038[0xC];    // 038
+		std::uint32_t           gridCellCount;  // 044
+		std::byte               pad048[0x8];    // 048
+		mutable BSReadWriteLock gridLock;       // 050
+		std::byte               pad058[0x90];   // 058
+		TESObjectCELL*          interiorCell;   // 0E8
+		std::byte               pad0F0[80];     // 0F0
+		Sky*                    sky;            // 140
+		std::byte               pad148[64];     // 148
+		TESWorldSpace*          worldSpace;     // 188
+		void*                   unk190;         // 190
 	};
-	static_assert(offsetof(TES, sky) == 0x140);
 	static_assert(offsetof(TES, gridCells) == 0x30);
 	static_assert(offsetof(TES, gridCellCount) == 0x44);
+	static_assert(offsetof(TES, gridLock) == 0x50);
 	static_assert(offsetof(TES, interiorCell) == 0xE8);
+	static_assert(offsetof(TES, sky) == 0x140);
 	static_assert(offsetof(TES, worldSpace) == 0x188);
 }
