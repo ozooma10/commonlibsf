@@ -150,7 +150,9 @@ namespace RE
 		NiPointer<bhkCharacterController> charController;                     // 458
 		std::byte                         pad460[0xA8];                       // 460
 		std::uint32_t                     deferredKill;                       // 508
-		std::byte                         pad50C[0x74];                       // 50C
+		std::byte                         pad50C[0x64];                       // 50C
+		std::uint32_t                     apparelVisibilityMask;              // 570 - Actor::ComputeApparelVisibilityMask result, applied by Actor::ApplyApparelVisibility
+		std::byte                         pad574[0xC];                        // 574
 		std::int16_t                      animActionSuccess;                  // 580
 		std::byte                         pad582[0x7];                        // 582
 		bool                              aimingTarget;                       // 589
@@ -177,12 +179,33 @@ namespace RE
 	static_assert(offsetof(MiddleHighProcessData, currentPackageSpell) == 0x448);
 	static_assert(offsetof(MiddleHighProcessData, charController) == 0x458);
 	static_assert(offsetof(MiddleHighProcessData, deferredKill) == 0x508);
+	static_assert(offsetof(MiddleHighProcessData, apparelVisibilityMask) == 0x570);
 	static_assert(offsetof(MiddleHighProcessData, animActionSuccess) == 0x580);
 	static_assert(offsetof(MiddleHighProcessData, doneClothesChange) == 0x58A);
 	static_assert(offsetof(MiddleHighProcessData, playedBeginIdles) == 0x591);
 	static_assert(offsetof(MiddleHighProcessData, calcLight) == 0x59A);
 	static_assert(offsetof(MiddleHighProcessData, killQueued) == 0x5A1);
 	static_assert(offsetof(MiddleHighProcessData, avoidPlayer) == 0x5A8);
+
+	// 1.16.244 ActorValueOwner::GetActorValue (ID 101589) fast path for values
+	// flagged in ActorValueInfo::cacheFlags. Read without a lock by the engine;
+	// an equipment change on a worker thread can rebuild it concurrently.
+	struct ActorValueCache
+	{
+		struct Entry
+		{
+			// members
+			float        value;   // 0
+			std::uint8_t dirty;   // 4
+			std::byte    pad5[3]; // 5
+		};
+		static_assert(sizeof(Entry) == 0x8);
+
+		// members
+		std::byte pad00[0x40];  // 00
+		Entry*    entries;      // 40 - indexed by ActorValueInfo::valueCacheIndex
+	};
+	static_assert(offsetof(ActorValueCache, entries) == 0x40);
 
 	class AIProcess
 	{
@@ -281,7 +304,7 @@ namespace RE
 		float                           hourLastProcessed;     // 48
 		float                           timeAdjustmentsMade;   // 4C
 		std::uint64_t                   unk50;                 // 50
-		std::uint64_t                   unk58;                 // 58
+		ActorValueCache*                actorValueCache;       // 58
 		std::uint64_t                   unk60;                 // 60
 		BSSimpleList<ObjectsToAcquire*> objectList;            // 68
 		BSSimpleList<TESObjectREFR*>    genericLocationsList;  // 78
@@ -307,6 +330,7 @@ namespace RE
 		std::byte                       padF2[0x6];            // F2
 	};
 	static_assert(sizeof(AIProcess) == 0xF8);
+	static_assert(offsetof(AIProcess, actorValueCache) == 0x58);
 	static_assert(offsetof(AIProcess, objectList) == 0x68);
 	static_assert(offsetof(AIProcess, acquireObject) == 0x88);
 	static_assert(offsetof(AIProcess, lowProcessFlags) == 0xE6);

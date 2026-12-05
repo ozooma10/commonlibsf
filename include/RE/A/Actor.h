@@ -174,7 +174,7 @@ namespace RE
 		virtual void         Unk_131();                                                                              // 131
 		virtual void         Unk_132();                                                                              // 132
 		virtual void         Unk_133();                                                                              // 133
-		virtual void         Unk_134();                                                                              // 134
+		virtual std::uint32_t ComputeApparelVisibilityMask();                                                        // 134 - ID 100538; store in MiddleHighProcessData::apparelVisibilityMask
 		virtual void         Unk_135();                                                                              // 135
 		virtual void         DrawWeaponMagicHands(bool a_draw);                                                      // 136
 		virtual void         SetPosition(const NiPoint3& a_pos, bool a_updateCharController);                        // 137
@@ -306,6 +306,17 @@ namespace RE
 			using func_t = decltype(&Actor::EquipItem);
 			static REL::Relocation<func_t> func{ ID::Actor::EquipItem };
 			func(this, a_object, a_preventRemoval, a_silent);
+		}
+
+		// Applies MiddleHighProcessData::apparelVisibilityMask to worn-object
+		// visibility, native holsters and the helmet graph state. Native callers
+		// compute, store, then apply. Game-thread only. 1.16.244 (osf-re
+		// gameplay.actor_equipment).
+		void ApplyApparelVisibility()
+		{
+			using func_t = decltype(&Actor::ApplyApparelVisibility);
+			static REL::Relocation<func_t> func{ ID::Actor::ApplyApparelVisibility };
+			func(this);
 		}
 
 		void EvaluatePackage(bool a_immediate = false, bool a_resetAI = false)

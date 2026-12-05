@@ -239,7 +239,7 @@ namespace RE
 		virtual void         Unk_A8();                                                                                                                                                                                                                                                                // 0A8
 		virtual bool         ShouldBackgroundClone() const;                                                                                                                                                                                                                                           // 0A9
 		virtual bool         IsReadyForAttach([[maybe_unused]] const IO_TASK_PRIORITY& a_priority) const;                                                                                                                                                                                             // 0AA
-		virtual void         Unk_AB();                                                                                                                                                                                                                                                                // 0AB - { return Get3D(a_objectOut) };?
+		virtual NiPointer<NiAVObject> Get3D(bool a_firstPerson);                                                                                                                                                                                                                                      // 0AB - true selects the first-person root (PlayerCharacter)
 		virtual void         Unk_AC();                                                                                                                                                                                                                                                                // 0AC - Get3D(NiPointer<NiAVObject>&)?
 		virtual void         Unk_AD();                                                                                                                                                                                                                                                                // 0AD
 		virtual void         Unk_AE();                                                                                                                                                                                                                                                                // 0AE
@@ -394,6 +394,7 @@ namespace RE
 		[[nodiscard]] constexpr float                 GetPositionZ() const noexcept { return data.location.z; }
 		[[nodiscard]] float                           GetScale() const;
 		[[nodiscard]] TESObjectREFR*                  GetSpaceship(bool a_arg1 = true);
+		[[nodiscard]] NiPointer<TESObjectREFR>        GetSpaceshipExitMarker();
 		[[nodiscard]] TESObjectREFR*                  GetSpaceshipParentDock();
 		[[nodiscard]] Actor*                          GetSpaceshipPilot();
 		[[nodiscard]] std::int32_t                    GetValue();

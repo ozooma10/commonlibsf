@@ -3621,6 +3621,16 @@ namespace RE
 		}
 	};
 
+	struct TakeoffMenu_CloseMenu
+	{
+		[[nodiscard]] static BSTEventSource<TakeoffMenu_CloseMenu>* GetEventSource()
+		{
+			using func_t = decltype(&TakeoffMenu_CloseMenu::GetEventSource);
+			static REL::Relocation<func_t> func{ ID::TakeoffMenu_CloseMenu::GetEventSource };
+			return func();
+		}
+	};
+
 	struct TakeoffMenu_ExitShip
 	{
 		[[nodiscard]] static BSTEventSource<TakeoffMenu_ExitShip>* GetEventSource()
@@ -3723,9 +3733,8 @@ namespace RE
 	{
 		[[nodiscard]] static BSTEventSource<TESActorActivatedRefEvent>* GetEventSource()
 		{
-			using func_t = decltype(&TESActorActivatedRefEvent::GetEventSource);
-			static REL::Relocation<func_t> func{ ID::TESActorActivatedRefEvent::GetEventSource };
-			return func();
+			static REL::Relocation<BSTEventSource<TESActorActivatedRefEvent>*> ptr{ ID::TESActorActivatedRefEvent::GetEventSource };
+			return ptr.get();
 		}
 
 		// members

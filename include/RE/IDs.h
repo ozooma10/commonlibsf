@@ -15,6 +15,7 @@ namespace RE::ID
 	namespace Actor
 	{
 		inline constexpr REL::ID AddToFaction{ 100961 };       // 1.16.244 (Skyrim RELOCATION_ID(36678,37686)); osf-re gameplay.actor_faction_taxonomy
+		inline constexpr REL::ID ApplyApparelVisibility{ 100540 };  // 1.16.244 RVA 18E6770; osf-re gameplay.actor_equipment
 		inline constexpr REL::ID EquipItem{ 101349 };     // add-if-missing equip; 1.16.244 0x1963F20 / 1.16.242 0x1966A60 (osf-re gameplay.actor_equipment)
 		inline constexpr REL::ID EvaluatePackage{ 0 };    // 150640
 		inline constexpr REL::ID GetActorKnowledge{ 0 };  // 150669
@@ -2569,6 +2570,11 @@ namespace RE::ID
 		inline constexpr REL::ID RegisterNativeFunction{ 0 };  // 187274
 	}
 
+	namespace TakeoffMenu_CloseMenu
+	{
+		inline constexpr REL::ID GetEventSource{ 93872 };  // 1.16.244 RVA 1678C50 ("Get Up"); osf-re ui.takeoff_menu
+	}
+
 	namespace TakeoffMenu_ExitShip
 	{
 		inline constexpr REL::ID GetEventSource{ 93873 };  // 1.16.244: RVA 1678CF0; native ExitShip round-trip verified 2026-10-21
@@ -2623,7 +2629,7 @@ namespace RE::ID
 
 	namespace TESActorActivatedRefEvent
 	{
-		inline constexpr REL::ID GetEventSource{ 0 };  // 107139
+		inline constexpr REL::ID GetEventSource{ 838217 };  // 1.16.244 event source global (not a getter)
 	}
 
 	namespace TESActorBaseData
@@ -2821,6 +2827,7 @@ namespace RE::ID
 		inline constexpr REL::ID GetPathingPosition{ 63394 };
 		inline constexpr REL::ID GetScale{ 0 };  // 106658
 		inline constexpr REL::ID GetSpaceship{ 119881 };
+		inline constexpr REL::ID GetSpaceshipExitMarker{ 119957 };  // 1.16.244 RVA 2121570; osf-re ui.takeoff_menu
 		inline constexpr REL::ID GetSpaceshipParentDock{ 0 };  // 174134
 		inline constexpr REL::ID GetSpaceshipPilot{ 119876 };
 		inline constexpr REL::ID GetValue{ 64271 };  // 107605
@@ -2845,7 +2852,8 @@ namespace RE::ID
 
 	namespace TESQuest
 	{
-		inline constexpr REL::ID IsStageDone{ 0 };  // 112585
+		inline constexpr REL::ID FindAliasIndex{ 68420 };  // 1.16.244; caller holds aliasLock
+		inline constexpr REL::ID IsStageDone{ 0 };       // 112585
 	}
 
 	namespace TESQuestRewardEvent
