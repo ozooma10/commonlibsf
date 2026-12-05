@@ -129,9 +129,12 @@ namespace RE
 
 		void RegisterMenu(const char* a_name, UIMenuEntry::Create_t* a_create, bool a_flag = true)
 		{
-			using func_t = void (*)(UI*, const char*, bool, UIMenuEntry::Create_t*);
+			// Starfield 1.16.244's UI::RegisterMenu (ID 130463) spills TLS+0xBC into the 5th
+			// parameter stack slot ([entry_rsp + 0x28]). A 4-arg prototype reserves only 0x20
+			// bytes of shadow space, letting the callee overwrite the caller's saved r15.
+			using func_t = void (*)(UI*, const char*, bool, UIMenuEntry::Create_t*, std::uint64_t);
 			static REL::Relocation<func_t> func{ ID::UI::RegisterMenu };
-			func(this, a_name, a_flag, a_create);
+			func(this, a_name, a_flag, a_create, 0);
 		}
 
 		template <class T>
