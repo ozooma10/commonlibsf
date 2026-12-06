@@ -60,5 +60,8 @@ namespace RE
 		BGSArtObject*        artObject;                            // 248
 		AVMData              avmData;                              // 250
 	};
+	// 1.16.244 ARMA loader writes MOD2/MOD3 to this+0x90/0xB8; the member offset
+	// comments above predate the corrected TESObject base and read 8 low.
+	static_assert(offsetof(TESObjectARMA, bipedModel) == 0x90);
 	static_assert(sizeof(TESObjectARMA) == 0x280);
 }
