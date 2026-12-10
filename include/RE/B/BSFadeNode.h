@@ -15,8 +15,10 @@ namespace RE
 		// members
 		std::byte               unk160[0x20];  // 160
 		NiPointer<BGSModelNode> bgsModelNode;  // 180
-		std::byte               unk188[0x38];  // 188
+		std::uint32_t           modelHandle;   // 188 - renderer Model handle
+		std::byte               unk18C[0x34];  // 18C
 	};
 	static_assert(offsetof(BSFadeNode, bgsModelNode) == 0x180);
+	static_assert(offsetof(BSFadeNode, modelHandle) == 0x188);
 	static_assert(sizeof(BSFadeNode) == 0x1C0);
 }

@@ -4,6 +4,7 @@
 
 namespace RE
 {
+	class BSFadeNode;
 	class BSLight;
 	class NiAVObject;
 	class NiRTTI;
@@ -22,7 +23,7 @@ namespace RE
 		virtual NiNode*     GetAsNiSwitchNode();
 		virtual void*       Unk5() { return nullptr; }
 		virtual void*       Unk6() { return nullptr; }
-		virtual void*       Unk7() { return nullptr; }
+		virtual BSFadeNode* GetAsFadeNode() { return nullptr; }  // 07 - BSFadeNode returns this (ID 37610)
 		virtual void*       Unk8() { return nullptr; }
 		virtual NiAVObject* GetAsBSGeometry() { return nullptr; }
 		virtual void*       Unk10() { return nullptr; }

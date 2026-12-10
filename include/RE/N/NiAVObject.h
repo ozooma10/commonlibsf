@@ -61,5 +61,6 @@ namespace RE
 		void*                        unk120;           // 120
 		void*                        unk128;           // 128
 	};
+	static_assert(offsetof(NiAVObject, flags) == 0x118);
 	static_assert(sizeof(NiAVObject) == 0x130);
 }
