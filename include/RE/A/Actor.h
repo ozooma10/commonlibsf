@@ -174,7 +174,7 @@ namespace RE
 		virtual void         Unk_131();                                                                              // 131
 		virtual void         Unk_132();                                                                              // 132
 		virtual void         Unk_133();                                                                              // 133
-		virtual void         Unk_134();                                                                              // 134
+		virtual std::uint32_t ComputeApparelVisibilityMask();                                                        // 134 - ID 100538; the result is stored in MiddleHighProcessData::apparelVisibilityMask
 		virtual void         Unk_135();                                                                              // 135
 		virtual void         DrawWeaponMagicHands(bool a_draw);                                                      // 136
 		virtual void         SetPosition(const NiPoint3& a_pos, bool a_updateCharController);                        // 137
@@ -284,6 +284,16 @@ namespace RE
 		virtual void         Unk_19F();                                                                              // 19F
 		virtual void         Unk_1A0();                                                                              // 1A0
 		virtual void         Unk_1A1();                                                                              // 1A1
+
+		// Applies MiddleHighProcessData::apparelVisibilityMask to worn-object
+		// visibility, native holsters and the helmet graph state. Native callers
+		// compute the mask, store it, then apply. Game thread only.
+		void ApplyApparelVisibility()
+		{
+			using func_t = decltype(&Actor::ApplyApparelVisibility);
+			static REL::Relocation<func_t> func{ ID::Actor::ApplyApparelVisibility };
+			func(this);
+		}
 
 		// adds the item to the inventory first if the actor doesn't have it (ActorEquipManager::EquipObject does nothing in that case);
 		// what Papyrus Actor.EquipItem calls

@@ -14,6 +14,7 @@ namespace RE::ID
 
 	namespace Actor
 	{
+		inline constexpr REL::ID ApplyApparelVisibility{ 100540 };
 		inline constexpr REL::ID EquipItem{ 101349 };
 		inline constexpr REL::ID EvaluatePackage{ 0 };    // 150640
 		inline constexpr REL::ID GetActorKnowledge{ 0 };  // 150669

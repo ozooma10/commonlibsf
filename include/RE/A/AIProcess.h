@@ -144,7 +144,9 @@ namespace RE
 		NiPointer<bhkCharacterController> charController;                     // 458
 		std::byte                         pad460[0xA8];                       // 460
 		std::uint32_t                     deferredKill;                       // 508
-		std::byte                         pad50C[0x74];                       // 50C
+		std::byte                         pad50C[0x64];                       // 50C
+		std::uint32_t                     apparelVisibilityMask;              // 570 - Actor::ComputeApparelVisibilityMask result, applied by Actor::ApplyApparelVisibility
+		std::byte                         pad574[0xC];                        // 574
 		std::int16_t                      animActionSuccess;                  // 580
 		std::byte                         pad582[0x7];                        // 582
 		bool                              aimingTarget;                       // 589
@@ -171,6 +173,7 @@ namespace RE
 	static_assert(offsetof(MiddleHighProcessData, currentPackageSpell) == 0x448);
 	static_assert(offsetof(MiddleHighProcessData, charController) == 0x458);
 	static_assert(offsetof(MiddleHighProcessData, deferredKill) == 0x508);
+	static_assert(offsetof(MiddleHighProcessData, apparelVisibilityMask) == 0x570);
 	static_assert(offsetof(MiddleHighProcessData, animActionSuccess) == 0x580);
 	static_assert(offsetof(MiddleHighProcessData, doneClothesChange) == 0x58A);
 	static_assert(offsetof(MiddleHighProcessData, playedBeginIdles) == 0x591);
