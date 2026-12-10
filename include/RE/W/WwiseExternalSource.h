@@ -73,6 +73,8 @@ namespace RE::BGSAudio
 		using AkGameObjectID = std::uint64_t;
 		using AkPlayingID = std::uint32_t;
 		using AkBankID = std::uint32_t;
+		using AkStateGroupID = std::uint32_t;
+		using AkStateID = std::uint32_t;
 		using AKRESULT = std::uint32_t;  // AK_Success == 1
 
 		// The player TESObjectREFR is the engine special case: AkGameObjectID 2
@@ -151,6 +153,14 @@ namespace RE::BGSAudio
 			using func_t = decltype(&AkSoundEngine::UnregisterGameObj);
 			static REL::Relocation<func_t> func{ ID::AkSoundEngine::UnregisterGameObj };
 			return func(a_gameObject);
+		}
+
+		// Sets the active State of a State Group. Both are Wwise short IDs (see GetIDFromString).
+		static AKRESULT SetState(AkStateGroupID a_stateGroup, AkStateID a_state)
+		{
+			using func_t = decltype(&AkSoundEngine::SetState);
+			static REL::Relocation<func_t> func{ ID::AkSoundEngine::SetState };
+			return func(a_stateGroup, a_state);
 		}
 	};
 }

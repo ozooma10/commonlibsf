@@ -63,6 +63,7 @@ namespace RE::ID
 		inline constexpr REL::ID LoadBankByID{ 150388 };
 		inline constexpr REL::ID UnloadBank{ 150434 };
 		inline constexpr REL::ID SetPosition{ 150420 };
+		inline constexpr REL::ID SetState{ 150424 };
 		inline constexpr REL::ID RegisterGameObj{ 150401 };
 		inline constexpr REL::ID UnregisterGameObj{ 150436 };
 	}
