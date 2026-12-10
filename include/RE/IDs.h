@@ -2602,6 +2602,7 @@ namespace RE::ID
 
 	namespace TESQuest
 	{
+		inline constexpr REL::ID FindAliasIndex{ 68420 };
 		inline constexpr REL::ID IsStageDone{ 0 };  // 112585
 	}
 
