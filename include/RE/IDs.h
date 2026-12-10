@@ -1370,6 +1370,7 @@ namespace RE::ID
 		inline constexpr REL::ID PlayMenuSoundIntern{ 1186742 };  // BSFixedString::Get  0x28CBA80
 		inline constexpr REL::ID PlayMenuSoundRelease{ 139340 };  // BSFixedString release  0x28CAEA0
 		inline constexpr REL::ID PlayMenuSoundCtx{ 392439 };      // PTR_144af4430  0x4AF4430
+		inline constexpr REL::ID ShakeController{ 124243 };
 	}
 
 	namespace MiscStatManager

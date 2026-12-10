@@ -41,4 +41,12 @@ namespace RE
 		static REL::Relocation<func_t> func{ ID::Misc::PlayMenuSound };
 		return func(arg1, a_editorID, a_arg3, a_arg4);
 	}
+
+	// Starts a rumble on one gamepad motor at a_strength for a_duration seconds.
+	inline void ShakeController(bool a_leftMotor, float a_strength, float a_duration)
+	{
+		using func_t = decltype(&ShakeController);
+		static REL::Relocation<func_t> func{ ID::Misc::ShakeController };
+		return func(a_leftMotor, a_strength, a_duration);
+	}
 }
