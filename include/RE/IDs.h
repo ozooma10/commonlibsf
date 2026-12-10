@@ -2558,6 +2558,11 @@ namespace RE::ID
 		}
 	}
 
+	namespace TESObjectARMA
+	{
+		inline constexpr REL::ID GetBipedModel{ 61150 };
+	}
+
 	namespace TESObjectARMO
 	{
 		inline constexpr REL::ID CanUseArmor{ 0 };  // 103501

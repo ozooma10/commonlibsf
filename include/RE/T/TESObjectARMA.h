@@ -31,8 +31,8 @@ namespace RE
 
 	class TESObjectARMA :
 		public TESObject,          // 00
-		public TESRaceForm,        // 48
-		public BGSBipedObjectForm  // 58
+		public TESRaceForm,        // 50
+		public BGSBipedObjectForm  // 60
 	{
 	public:
 		SF_RTTI_VTABLE(TESObjectARMA);
@@ -40,25 +40,36 @@ namespace RE
 
 		~TESObjectARMA() override;  // 00
 
+		// Third-person model for a_sex. The female entry is used only when
+		// its model path is not empty; otherwise the male entry is returned.
+		[[nodiscard]] const BGSModelMaterialSwap* GetBipedModel(SEX a_sex) const
+		{
+			using func_t = decltype(&TESObjectARMA::GetBipedModel);
+			static REL::Relocation<func_t> func{ ID::TESObjectARMA::GetBipedModel };
+			return func(this, a_sex);
+		}
+
 		// members
-		BGSEditorID          formEditorID;                         // 068
-		OBJ_ARMA             data;                                 // 078
-		BGSModelMaterialSwap bipedModel[SEXES::kTotal];            // 088
-		BGSModelMaterialSwap bipedModelFacebones[SEXES::kTotal];   // 0D8
-		BGSModelMaterialSwap unk128[SEXES::kTotal];                // 128
-		TESModel             unk178[SEXES::kTotal];                // 178
-		BGSMorphableObject*  unk1B8[SEXES::kTotal];                // 1B8
-		BGSMorphableObject*  unk1C8[SEXES::kTotal];                // 1C8
-		BGSTextureSet*       skinTextures[SEXES::kTotal];          // 1D8
-		BGSListForm*         skinTextureSwapLists[SEXES::kTotal];  // 1E8
-		BSTArray<void*>      unk1F8[SEXES::kTotal];                // 1F8
-		std::uint64_t        unk218;                               // 218
+		BGSEditorID          formEditorID;                         // 070
+		OBJ_ARMA             data;                                 // 080
+		BGSModelMaterialSwap bipedModel[SEXES::kTotal];            // 090
+		BGSModelMaterialSwap bipedModelFacebones[SEXES::kTotal];   // 0E0
+		BGSModelMaterialSwap unk130[SEXES::kTotal];                // 130
+		TESModel             unk180[SEXES::kTotal];                // 180
+		BGSMorphableObject*  unk1C0[SEXES::kTotal];                // 1C0
+		BGSMorphableObject*  unk1D0[SEXES::kTotal];                // 1D0
+		BGSTextureSet*       skinTextures[SEXES::kTotal];          // 1E0
+		BGSListForm*         skinTextureSwapLists[SEXES::kTotal];  // 1F0
+		BSTArray<void*>      unk200[SEXES::kTotal];                // 200
 		std::uint64_t        unk220;                               // 220
-		BSTArray<TESRace*>   additionalRaces;                      // 228
-		BGSBodyPartData*     bodyPartData;                         // 238
-		BGSFootstepSet*      footstepSet;                          // 240
-		BGSArtObject*        artObject;                            // 248
-		AVMData              avmData;                              // 250
+		std::uint64_t        unk228;                               // 228
+		BSTArray<TESRace*>   additionalRaces;                      // 230
+		BGSBodyPartData*     bodyPartData;                         // 240
+		BGSFootstepSet*      footstepSet;                          // 248
+		BGSArtObject*        artObject;                            // 250
+		AVMData              avmData;                              // 258
 	};
+	static_assert(offsetof(TESObjectARMA, bipedModel) == 0x90);
+	static_assert(offsetof(TESObjectARMA, avmData) == 0x258);
 	static_assert(sizeof(TESObjectARMA) == 0x280);
 }
