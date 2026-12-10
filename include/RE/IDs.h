@@ -1627,6 +1627,7 @@ namespace RE::ID
 	namespace PlayerCamera
 	{
 		inline constexpr REL::ID Singleton{ 937788 };
+		inline constexpr REL::ID CheckCameraCollision{ 113412 };
 		inline constexpr REL::ID ForceFirstPerson{ 113397 };
 		inline constexpr REL::ID ForceThirdPerson{ 113398 };
 		inline constexpr REL::ID SetCameraState{ 113375 };

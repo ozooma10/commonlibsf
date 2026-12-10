@@ -80,6 +80,16 @@ namespace RE
 			return *singleton;
 		}
 
+		// Sweeps a sphere of a_radius from a_start towards a_end against solid
+		// world geometry (walls, closed doors, glass) and returns true when
+		// something is in the way. a_midPoint may be null.
+		bool CheckCameraCollision(const NiPoint3* a_start, NiPoint3* a_end, float a_radius, void** a_hitRef, const NiPoint3* a_midPoint, float a_minDist)
+		{
+			using func_t = decltype(&PlayerCamera::CheckCameraCollision);
+			static REL::Relocation<func_t> func{ ID::PlayerCamera::CheckCameraCollision };
+			return func(this, a_start, a_end, a_radius, a_hitRef, a_midPoint, a_minDist);
+		}
+
 		void ForceFirstPerson()
 		{
 			using func_t = decltype(&PlayerCamera::ForceFirstPerson);
