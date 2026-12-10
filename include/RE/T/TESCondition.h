@@ -30,9 +30,12 @@ namespace RE
 		}
 
 		// members
-		TESConditionItem* next{ nullptr };
+		void*             unk00{ nullptr };  // 00
+		TESConditionItem* next{ nullptr };   // 08 - the evaluator (RVA E467CF on 1.16.244) follows item+8
+
 		//...
 	};
+	static_assert(offsetof(TESConditionItem, next) == 0x8);
 
 	class TESCondition
 	{
