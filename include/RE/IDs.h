@@ -1783,6 +1783,15 @@ namespace RE::ID
 	namespace PlayerCharacter
 	{
 		inline constexpr REL::ID Singleton{ 922868 };
+		// Helmet flashlight (headlamp). RE'd 1.16.244, runtime-proven 2026-12-07
+		// (module gameplay.player_flashlight). Toggle is GAME-THREAD-ONLY:
+		// plays UISuitHelmetLightOn/Off, flips FlashlightOn, attaches/detaches
+		// the light (worn FlashlightOverrideKeyword light else DO kPipboyLight),
+		// fires HelmetLightOn/Off + FaceLightOn/Off graph events, notifies HUD.
+		inline constexpr REL::ID TogglePlayerFlashlight{ 102919 };  // void(PlayerCharacter*)
+		inline constexpr REL::ID ApplyFlashlightState{ 102922 };    // void(Actor*, bool a_on, bool a_unused)
+		inline constexpr REL::ID FlashlightOn{ 897022 };            // std::uint8_t global: 1 while the player flashlight is on
+		inline constexpr REL::ID FlashlightPendingOn{ 897023 };     // std::uint8_t global: serialized/pending twin (save-load restore)
 	}
 
 	namespace PlayerControls::PlayerIronSightsEndEvent

@@ -80,6 +80,37 @@ namespace RE
 			return *(REX::ADJUST_POINTER<bool>(this, 0xF24));
 		}
 
+		// Helmet flashlight (headlamp) on/off state. Player-only engine global,
+		// authoritative (the attached-light instance pointer is conditional and
+		// must not be used as the reader). RE'd + runtime-proven 1.16.244.
+		[[nodiscard]] static bool IsPlayerFlashlightOn()
+		{
+			static REL::Relocation<std::uint8_t*> state{ ID::PlayerCharacter::FlashlightOn };
+			return *state != 0;
+		}
+
+		// GAME THREAD ONLY. Plays UISuitHelmetLightOn/Off, flips the state,
+		// attaches/detaches the 1P/3P light (worn FlashlightOverrideKeyword
+		// light, else default-object kPipboyLight), fires HelmetLightOn/Off +
+		// FaceLightOn/Off graph events, updates the HUD indicator, and keeps
+		// save state consistent. Single engine chokepoint for every flip
+		// except save-load restore.
+		static void TogglePlayerFlashlight()
+		{
+			using func_t = void (*)(PlayerCharacter*);
+			static REL::Relocation<func_t> func{ ID::PlayerCharacter::TogglePlayerFlashlight };
+			func(GetSingleton());
+		}
+
+		// GAME THREAD ONLY. Set-to-state convenience over the engine toggle
+		// (the engine's own PhotoModeMenu uses the same compare-then-toggle).
+		static void SetPlayerFlashlightOn(bool a_on)
+		{
+			if (IsPlayerFlashlightOn() != a_on) {
+				TogglePlayerFlashlight();
+			}
+		}
+
 		// members (absolute offsets; the block starts at 0x698, right after the bases)
 		std::uint64_t  unk0698;          // 0698
 		std::uint64_t  unk06A0;          // 06A0
