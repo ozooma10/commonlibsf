@@ -378,6 +378,7 @@ namespace RE
 		[[nodiscard]] TESObjectREFR*                  GetLinkedRef(BGSKeyword* a_keyword);
 		[[nodiscard]] REFR_LOCK*                      GetLock() const;
 		[[nodiscard]] LOCK_LEVEL                      GetLockLevel() const;
+		[[nodiscard]] std::uint8_t                    GetOpenState();
 		[[nodiscard]] TESWorldSpace*                  GetParentWorldSpace();
 		[[nodiscard]] constexpr NiPoint3              GetPosition() const noexcept { return data.location; }
 		[[nodiscard]] constexpr float                 GetPositionX() const noexcept { return data.location.x; }

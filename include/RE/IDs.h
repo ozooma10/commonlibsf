@@ -1006,6 +1006,7 @@ namespace RE::ID
 
 	namespace ExtraDataList
 	{
+		inline constexpr REL::ID GetLinkedRef{ 44922 };
 		inline constexpr REL::ID HasQuestObjectAlias{ 45044 };  // 83336
 	}
 
@@ -2566,7 +2567,8 @@ namespace RE::ID
 		inline constexpr REL::ID GetCurrentLocation{ 63412 };
 		inline constexpr REL::ID GetDistance{ 0 };   // 106562
 		inline constexpr REL::ID GetLinkedRef{ 0 };  // 107578
-		inline constexpr REL::ID GetLock{ 0 };       // 107581
+		inline constexpr REL::ID GetLock{ 64290 };
+		inline constexpr REL::ID GetOpenState{ 47134 };
 		inline constexpr REL::ID GetParentWorldSpace{ 63417 };
 		inline constexpr REL::ID GetScale{ 0 };  // 106658
 		inline constexpr REL::ID GetSpaceship{ 119881 };

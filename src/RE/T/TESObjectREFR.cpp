@@ -57,6 +57,15 @@ namespace RE
 		return state ? state->GetLockLevel(this) : LOCK_LEVEL::kUnlocked;
 	}
 
+	std::uint8_t TESObjectREFR::GetOpenState()
+	{
+		// Same values as Papyrus ObjectReference.GetOpenState:
+		// 0 none, 1 open, 2 opening, 3 closed, 4 closing.
+		using func_t = decltype(&TESObjectREFR::GetOpenState);
+		static REL::Relocation<func_t> func{ ID::TESObjectREFR::GetOpenState };
+		return func(this);
+	}
+
 	TESWorldSpace* TESObjectREFR::GetParentWorldSpace()
 	{
 		using func_t = decltype(&TESObjectREFR::GetParentWorldSpace);

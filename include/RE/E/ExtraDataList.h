@@ -7,6 +7,9 @@
 
 namespace RE
 {
+	class BGSKeyword;
+	class TESObjectREFR;
+
 	class BaseExtraList
 	{
 	public:
@@ -75,6 +78,15 @@ namespace RE
 		[[nodiscard]] T* GetByType() const noexcept
 		{
 			return static_cast<T*>(GetByType(T::EXTRADATATYPE));
+		}
+
+		// The reference linked with a_keyword. Only a_arg2 = true has been
+		// exercised on 1.16.244.
+		[[nodiscard]] TESObjectREFR* GetLinkedRef(BGSKeyword* a_keyword, bool a_arg2 = true)
+		{
+			using func_t = decltype(&ExtraDataList::GetLinkedRef);
+			static REL::Relocation<func_t> func{ ID::ExtraDataList::GetLinkedRef };
+			return func(this, a_keyword, a_arg2);
 		}
 
 		[[nodiscard]] bool HasQuestObjectAlias() const
