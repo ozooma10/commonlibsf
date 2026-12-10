@@ -381,6 +381,15 @@ namespace RE
 			return func(this);
 		}
 
+		// Turns the actor's helmet light on or off; the bHelmetLightIsOn graph
+		// variable reports the state. Actor's implementation of vtable slot 0x76.
+		void SetHelmetLight(bool a_on)
+		{
+			using func_t = decltype(&Actor::SetHelmetLight);
+			static REL::Relocation<func_t> func{ ID::Actor::SetHelmetLight };
+			func(this, a_on);
+		}
+
 		void SetSkinTone(std::uint32_t a_index)
 		{
 			using func_t = decltype(&Actor::SetSkinTone);
