@@ -71,6 +71,14 @@ namespace RE
 		virtual void*       Unk52();
 		virtual void*       Unk53();
 		virtual void*       Unk54();
+
+		// Deep-copies this object. The clone is returned with a reference count of zero.
+		[[nodiscard]] NiObject* Clone()
+		{
+			using func_t = decltype(&NiObject::Clone);
+			static REL::Relocation<func_t> func{ ID::NiObject::Clone };
+			return func(this);
+		}
 	};
 	static_assert(sizeof(NiObject) == 0x10);
 }

@@ -1477,6 +1477,11 @@ namespace RE::ID
 		inline constexpr REL::ID GetEventSource{ 0 };  // 139654
 	}
 
+	namespace NiAVObject
+	{
+		inline constexpr REL::ID SetCollisionObject{ 42124 };
+	}
+
 	namespace NiCamera
 	{
 		inline constexpr REL::ID WorldToScreenInternal{ 0 };  // 210415
@@ -1485,6 +1490,11 @@ namespace RE::ID
 	namespace NiMatrix3
 	{
 		inline constexpr REL::ID ToEulerAnglesXYZ{ 0 };  // 210095
+	}
+
+	namespace NiObject
+	{
+		inline constexpr REL::ID Clone{ 147157 };
 	}
 
 	namespace PauseMenu

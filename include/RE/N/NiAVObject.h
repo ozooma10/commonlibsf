@@ -50,6 +50,14 @@ namespace RE
 		virtual void*       Unk82();
 		virtual void*       Unk83();
 
+		// Replaces collisionObject; pass nullptr to remove collision from this object.
+		void SetCollisionObject(NiCollisionObject* a_collisionObject)
+		{
+			using func_t = decltype(&NiAVObject::SetCollisionObject);
+			static REL::Relocation<func_t> func{ ID::NiAVObject::SetCollisionObject };
+			func(this, a_collisionObject);
+		}
+
 		// members
 		NiNode*                      parent;           // 038
 		NiTransform                  local;            // 040
