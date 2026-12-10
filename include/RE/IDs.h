@@ -2357,6 +2357,11 @@ namespace RE::ID
 		inline constexpr REL::ID RegisterNativeFunction{ 0 };  // 187274
 	}
 
+	namespace TakeoffMenu_CloseMenu
+	{
+		inline constexpr REL::ID GetEventSource{ 93872 };
+	}
+
 	namespace TakeoffMenu_ExitShip
 	{
 		inline constexpr REL::ID GetEventSource{ 0 };  // 141823
@@ -2572,6 +2577,7 @@ namespace RE::ID
 		inline constexpr REL::ID GetParentWorldSpace{ 63417 };
 		inline constexpr REL::ID GetScale{ 0 };  // 106658
 		inline constexpr REL::ID GetSpaceship{ 119881 };
+		inline constexpr REL::ID GetSpaceshipExitMarker{ 119957 };
 		inline constexpr REL::ID GetSpaceshipParentDock{ 0 };  // 174134
 		inline constexpr REL::ID GetSpaceshipPilot{ 119876 };
 		inline constexpr REL::ID GetValue{ 64271 };  // 107605

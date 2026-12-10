@@ -87,6 +87,17 @@ namespace RE
 		return func(this, a_arg1);
 	}
 
+	NiPointer<TESObjectREFR> TESObjectREFR::GetSpaceshipExitMarker()
+	{
+		// The landed-ship exit destination TakeoffMenu's travel worker uses.
+		// The native leaves the output untouched when the ship has none.
+		using func_t = void (*)(TESObjectREFR*, NiPointer<TESObjectREFR>*);
+		static REL::Relocation<func_t> func{ ID::TESObjectREFR::GetSpaceshipExitMarker };
+		NiPointer<TESObjectREFR>       result;
+		func(this, &result);
+		return result;
+	}
+
 	TESObjectREFR* TESObjectREFR::GetSpaceshipParentDock()
 	{
 		using func_t = decltype(&TESObjectREFR::GetSpaceshipParentDock);

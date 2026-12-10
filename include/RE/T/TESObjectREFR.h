@@ -386,6 +386,7 @@ namespace RE
 		[[nodiscard]] constexpr float                 GetPositionZ() const noexcept { return data.location.z; }
 		[[nodiscard]] float                           GetScale() const;
 		[[nodiscard]] TESObjectREFR*                  GetSpaceship(bool a_arg1 = true);
+		[[nodiscard]] NiPointer<TESObjectREFR>        GetSpaceshipExitMarker();
 		[[nodiscard]] TESObjectREFR*                  GetSpaceshipParentDock();
 		[[nodiscard]] Actor*                          GetSpaceshipPilot();
 		[[nodiscard]] std::int32_t                    GetValue();
