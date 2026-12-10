@@ -181,6 +181,26 @@ namespace RE
 	static_assert(offsetof(MiddleHighProcessData, killQueued) == 0x5A1);
 	static_assert(offsetof(MiddleHighProcessData, avoidPlayer) == 0x5A8);
 
+	// ActorValueOwner::GetActorValue (ID 101589) fast path for values flagged
+	// in ActorValueInfo::cacheFlags. The engine reads it without a lock, and an
+	// equipment change on a worker thread can rebuild it concurrently.
+	struct ActorValueCache
+	{
+		struct Entry
+		{
+			// members
+			float        value;    // 0
+			std::uint8_t dirty;    // 4
+			std::byte    pad5[3];  // 5
+		};
+		static_assert(sizeof(Entry) == 0x8);
+
+		// members
+		std::byte pad00[0x40];  // 00
+		Entry*    entries;      // 40 - indexed by ActorValueInfo::valueCacheIndex
+	};
+	static_assert(offsetof(ActorValueCache, entries) == 0x40);
+
 	class AIProcess
 	{
 	public:
@@ -235,7 +255,7 @@ namespace RE
 		float                           hourLastProcessed;     // 48
 		float                           timeAdjustmentsMade;   // 4C
 		std::uint64_t                   unk50;                 // 50
-		std::uint64_t                   unk58;                 // 58
+		ActorValueCache*                actorValueCache;       // 58
 		std::uint64_t                   unk60;                 // 60
 		BSSimpleList<ObjectsToAcquire*> objectList;            // 68
 		BSSimpleList<TESObjectREFR*>    genericLocationsList;  // 78
@@ -261,6 +281,7 @@ namespace RE
 		std::byte                       padF2[0x6];            // F2
 	};
 	static_assert(sizeof(AIProcess) == 0xF8);
+	static_assert(offsetof(AIProcess, actorValueCache) == 0x58);
 	static_assert(offsetof(AIProcess, objectList) == 0x68);
 	static_assert(offsetof(AIProcess, acquireObject) == 0x88);
 	static_assert(offsetof(AIProcess, lowProcessFlags) == 0xE6);
