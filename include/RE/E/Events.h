@@ -3699,9 +3699,8 @@ namespace RE
 	{
 		[[nodiscard]] static BSTEventSource<TESActorActivatedRefEvent>* GetEventSource()
 		{
-			using func_t = decltype(&TESActorActivatedRefEvent::GetEventSource);
-			static REL::Relocation<func_t> func{ ID::TESActorActivatedRefEvent::GetEventSource };
-			return func();
+			static REL::Relocation<BSTEventSource<TESActorActivatedRefEvent>*> ptr{ ID::TESActorActivatedRefEvent::GetEventSource };
+			return ptr.get();
 		}
 
 		// members

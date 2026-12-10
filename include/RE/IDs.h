@@ -2416,7 +2416,7 @@ namespace RE::ID
 
 	namespace TESActorActivatedRefEvent
 	{
-		inline constexpr REL::ID GetEventSource{ 0 };  // 107139
+		inline constexpr REL::ID GetEventSource{ 838217 };
 	}
 
 	namespace TESActorBaseData
