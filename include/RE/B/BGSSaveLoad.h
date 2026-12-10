@@ -144,11 +144,11 @@ namespace RE
 			return func(this);
 		}
 
-		bool DeleteSaveFile(const char* a_filename, void* a_unk1, bool a_skipRemainingSavesCheck)
+		bool DeleteSaveFile(const char* a_filename, std::uint32_t a_arg2, bool a_skipRemainingSavesCheck)
 		{
 			using func_t = decltype(&BGSSaveLoadManager::DeleteSaveFile);
 			static REL::Relocation<func_t> func{ ID::BGSSaveLoadManager::DeleteSaveFile };
-			return func(this, a_filename, a_unk1, a_skipRemainingSavesCheck);
+			return func(this, a_filename, a_arg2, a_skipRemainingSavesCheck);
 		}
 
 		void QueueBuildSaveGameList(BGSSaveLoadThread::AsyncRequest::TaskFinishedCallback_t a_taskFinished = nullptr)

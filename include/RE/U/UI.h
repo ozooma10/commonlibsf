@@ -129,9 +129,12 @@ namespace RE
 
 		void RegisterMenu(const char* a_name, UIMenuEntry::Create_t* a_create, bool a_flag = true)
 		{
-			using func_t = void (*)(UI*, const char*, bool, UIMenuEntry::Create_t*);
+			// Starfield 1.16.244's UI::RegisterMenu (ID 130463) spills TLS+0xBC into the 5th
+			// parameter stack slot ([entry_rsp + 0x28]). A 4-arg prototype reserves only 0x20
+			// bytes of shadow space, letting the callee overwrite the caller's saved r15.
+			using func_t = void (*)(UI*, const char*, bool, UIMenuEntry::Create_t*, std::uint64_t);
 			static REL::Relocation<func_t> func{ ID::UI::RegisterMenu };
-			func(this, a_name, a_flag, a_create);
+			func(this, a_name, a_flag, a_create, 0);
 		}
 
 		template <class T>
@@ -160,7 +163,9 @@ namespace RE
 		std::uint32_t                   pauseRequestCount; // 4B4 — # of open menus requesting the sim pause (flag bit 1);
 		                                                   //       mutated ONLY via ModifyMenuPauseCounter (130472); read by the
 		                                                   //       per-frame Main+0x448 recompute. Live-proven 2026-07-02.
-		std::uint8_t                    pad4B8[0x28];    // 4B8
+		std::uint8_t                    pad4B8[0x10];    // 4B8
+		std::uint32_t                   saveBlockingMenuCount;  // 4C8
+		std::uint8_t                    pad4CC[0x14];    // 4CC
 		std::uint64_t                   unk4E0;          // 4E0
 		std::uint64_t                   unk4E8;          // 4E8
 		float                           unk4F0;          // 4F0
@@ -179,6 +184,7 @@ namespace RE
 	static_assert(offsetof(UI, menusToAdvance) == 0x440);
 	static_assert(offsetof(UI, menuMap) == 0x470);
 	static_assert(offsetof(UI, pauseRequestCount) == 0x4B4);
+	static_assert(offsetof(UI, saveBlockingMenuCount) == 0x4C8);
 	static_assert(offsetof(UI, advanceDelta) == 0x4F4);
 	static_assert(offsetof(UI, unk500) == 0x500);
 	static_assert(offsetof(UI, unk538) == 0x538);

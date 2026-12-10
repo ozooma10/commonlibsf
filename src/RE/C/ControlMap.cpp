@@ -66,4 +66,11 @@ namespace RE
 		static REL::Relocation<func_t> func{ ID::ControlMap::ResolveLinkedMappings };
 		func(this);
 	}
+
+	void ControlMap::TranslateEvent(InputEvent* a_event)
+	{
+		using func_t = decltype(&ControlMap::TranslateEvent);
+		static REL::Relocation<func_t> func{ ID::ControlMap::TranslateEvent };
+		func(this, a_event);
+	}
 }

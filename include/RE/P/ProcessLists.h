@@ -53,42 +53,36 @@ namespace RE
 		}
 
 		// members
-		std::byte                        pad018[0x8];                   // 018
-		std::int32_t                     numberHighActors;              // 020
-		std::int32_t                     numberFullyEnabledHighActors;  // 024
-		std::byte                        pad028[0x1C];                  // 028
-		bool                             runDetection;                  // 044
-		std::byte                        unk045;                        // 045
-		bool                             processHigh;                   // 046
-		bool                             processLow;                    // 047
-		bool                             processMiddleHigh;             // 048
-		bool                             processMiddleLow;              // 049
-		bool                             processSchedules;              // 04A
-		bool                             showSubtitles;                 // 04B
-		std::byte                        pad04C[0xE];                   // 04C
-		// The four per-process actor lists (osf-re gameplay.process_lists, .244).
-		// CORRECTED: each is at +8 vs the Fallout-4-era layout (highActorHandles was
-		// 0x58). Layout {size(u32)@+0, cap(u32)@+4, data@+8}. Proven static (two
-		// engine fns read count@+0x60 / data@+0x68, 4-byte handles) + live (5/5
-		// resolved to Actor vtbl img+0x4CB9248). highActorHandles is the near-player,
-		// 3D-loaded, cell-spanning set; numberHighActors above == highActorHandles
-		// .size() at runtime. WARNING: lowActorHandles is large and holds
-		// PARTIALLY-LOADED actors — resolving them is safe (GetSmartPointer
-		// self-guards) but calling Actor vfuncs (GetDisplayFullName, etc.) on them
-		// faults uncatchably; only vfunc the high list. Order/offsets of low/middle
-		// per FO4 + live population (high proven; the rest strongly inferred).
+		std::byte                        pad018[0x10];                  // 018
+		std::int32_t                     numberHighActors;              // 028
+		std::int32_t                     numberFullyEnabledHighActors;  // 02C
+		std::byte                        pad030[0x1C];                  // 030
+		bool                             runDetection;                  // 04C
+		std::byte                        unk04D;                        // 04D
+		bool                             processHigh;                   // 04E
+		bool                             processLow;                    // 04F
+		bool                             processMiddleHigh;             // 050
+		bool                             processMiddleLow;              // 051
+		bool                             processSchedules;              // 052
+		bool                             showSubtitles;                 // 053
+		std::byte                        pad054[0xC];                   // 054
+		// The high list contains nearby actors with loaded 3D. Low-list actors may be only partially loaded.
 		BSTArray<BSPointerHandle<Actor>> highActorHandles;              // 060
 		BSTArray<BSPointerHandle<Actor>> lowActorHandles;               // 070
 		BSTArray<BSPointerHandle<Actor>> middleHighActorHandles;        // 080
 		BSTArray<BSPointerHandle<Actor>> middleLowActorHandles;         // 090
-		std::byte                        pad0A0[0x14C];                 // 0A0
-		bool                             runSchedules;                  // 1EC (unverified; carried from FO4-era layout)
-		bool                             runMovement;                   // 1ED (unverified)
-		bool                             runAnimations;                 // 1EE (unverified)
+		std::byte                        pad0A0[0x154];                 // 0A0
+		bool                             runSchedules;                  // 1F4
+		bool                             runMovement;                   // 1F5
+		bool                             runAnimations;                 // 1F6
 	};
-	static_assert(offsetof(ProcessLists, numberHighActors) == 0x20);
-	static_assert(offsetof(ProcessLists, runDetection) == 0x44);
-	static_assert(offsetof(ProcessLists, showSubtitles) == 0x4B);
+	static_assert(offsetof(ProcessLists, numberHighActors) == 0x28);
+	static_assert(offsetof(ProcessLists, numberFullyEnabledHighActors) == 0x2C);
+	static_assert(offsetof(ProcessLists, runDetection) == 0x4C);
+	static_assert(offsetof(ProcessLists, showSubtitles) == 0x53);
 	static_assert(offsetof(ProcessLists, highActorHandles) == 0x60);
-	static_assert(offsetof(ProcessLists, runSchedules) == 0x1EC);
+	static_assert(offsetof(ProcessLists, lowActorHandles) == 0x70);
+	static_assert(offsetof(ProcessLists, middleHighActorHandles) == 0x80);
+	static_assert(offsetof(ProcessLists, middleLowActorHandles) == 0x90);
+	static_assert(offsetof(ProcessLists, runSchedules) == 0x1F4);
 }

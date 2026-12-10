@@ -15,6 +15,7 @@ namespace RE::ID
 	namespace Actor
 	{
 		inline constexpr REL::ID AddToFaction{ 100961 };       // 1.16.244 (Skyrim RELOCATION_ID(36678,37686)); osf-re gameplay.actor_faction_taxonomy
+		inline constexpr REL::ID ApplyApparelVisibility{ 100540 };  // 1.16.244 RVA 18E6770; osf-re gameplay.actor_equipment
 		inline constexpr REL::ID EquipItem{ 101349 };     // add-if-missing equip; 1.16.244 0x1963F20 / 1.16.242 0x1966A60 (osf-re gameplay.actor_equipment)
 		inline constexpr REL::ID EvaluatePackage{ 0 };    // 150640
 		inline constexpr REL::ID GetActorKnowledge{ 0 };  // 150669
@@ -61,7 +62,8 @@ namespace RE::ID
 		inline constexpr REL::ID UnloadBank{ 150434 };
 		inline constexpr REL::ID SetPosition{ 150420 };
 		inline constexpr REL::ID ExecuteActionOnPlayingID{ 150360 };  // stop/pause/etc one voice by AkPlayingID
-		inline constexpr REL::ID StopAll{ 150401 };                   // stop every voice on an AkGameObjectID
+		inline constexpr REL::ID RegisterGameObj{ 150401 };
+		inline constexpr REL::ID UnregisterGameObj{ 150436 };
 	}
 
 	namespace ActorValue
@@ -169,7 +171,7 @@ namespace RE::ID
 
 	namespace BGSEditorID
 	{
-		inline constexpr REL::ID Register{ 0 };  // 86172
+		inline constexpr REL::ID Register{ 47386 };  // 86172
 	}
 
 	namespace BGSEntryPoint
@@ -230,6 +232,8 @@ namespace RE::ID
 
 	namespace BGSSaveLoadGame
 	{
+		// Reads a packed three-byte reference while the save's remap tables are live.
+		inline constexpr REL::ID DecodeSaveReference{ 98804 };
 		// Re-derived + runtime-verified on 1.16.244 (2026-06-13). The old
 		// comment-trail guesses 147515/147564 are dead on .244 (147515 is a
 		// 3-instruction stub, 147564 an unrelated fn at 0x142bf3670).
@@ -240,7 +244,9 @@ namespace RE::ID
 	namespace BGSSaveLoadManager
 	{
 		inline constexpr REL::ID IsLoadingAllowed{ 98657 };
-		inline constexpr REL::ID DeleteSaveFile{ 0 };          // 147844
+		inline constexpr REL::ID DeleteSaveFile{ 98620 };
+		inline constexpr REL::ID ProcessQueuedTasks{ 98691 };  // per-frame request pump
+		inline constexpr REL::ID SaveGame{ 98622 };            // synchronous save called by the pump
 		inline constexpr REL::ID QueueBuildSaveGameList{ 0 };  // 147900
 		inline constexpr REL::ID QueueSaveLoadTask{ 0 };       // 1536882
 		inline constexpr REL::ID Singleton{ 883588 };
@@ -288,6 +294,8 @@ namespace RE::ID
 
 	namespace BSGalaxy
 	{
+		// Returns a borrowed SatelliteCSVData row within the caller's ComponentDB guard.
+		inline constexpr REL::ID LookupSatelliteRow{ 124799 };
 		inline constexpr REL::ID GetBodyFormID{ 124772 };
 		inline constexpr REL::ID GetKnowledgeManager{ 126578 };
 		inline constexpr REL::ID GetNumericSystemID{ 124767 };
@@ -329,6 +337,11 @@ namespace RE::ID
 		inline constexpr REL::ID EyeColorCategory{ 886315 };
 	}
 
+	namespace BSGeometry
+	{
+		inline constexpr REL::ID SetMaterial{ 147289 };
+	}
+
 	namespace BSInputEnableLayer
 	{
 		inline constexpr REL::ID DecRef{ 45194 };  // engine release: dec m_refCount; 2->1 LayerFreed, 1->0 free object
@@ -357,6 +370,11 @@ namespace RE::ID
 	namespace BSInputDeviceManager
 	{
 		inline constexpr REL::ID Singleton{ 937644 };
+	}
+
+	namespace BSInputEventQueue
+	{
+		inline constexpr REL::ID AppendEvent{ 124084 };  // links a queue-owned event and translates it under the write lock
 	}
 
 	namespace BSInputEventSingleUser
@@ -413,6 +431,11 @@ namespace RE::ID
 		inline constexpr REL::ID LockWrite{ 123863 };
 		inline constexpr REL::ID UnlockRead{ 36021 };
 		inline constexpr REL::ID UnlockWrite{ 35983 };
+	}
+
+	namespace BSResource
+	{
+		inline constexpr REL::ID MakeIDFromPath{ 137049 };
 	}
 
 	namespace BSResourceNiBinaryStream
@@ -933,6 +956,7 @@ namespace RE::ID
 		inline constexpr REL::ID ApplyCustomMappings{ 124127 };
 		inline constexpr REL::ID LoadCustomMappings{ 124129 };
 		inline constexpr REL::ID ValidateMapping{ 124132 };
+		inline constexpr REL::ID TranslateEvent{ 124140 };
 	}
 
 	namespace ControlsRemappedEvent
@@ -1146,7 +1170,7 @@ namespace RE::ID
 
 	namespace ExtraDataList
 	{
-		inline constexpr REL::ID HasQuestObjectAlias{ 0 };  // 83336
+		inline constexpr REL::ID HasQuestObjectAlias{ 45044 };  // 83336
 	}
 
 	namespace FavoritesMenu_AssignQuickkey
@@ -1220,7 +1244,7 @@ namespace RE::ID
 
 	namespace HideSubtitleEvent::Event
 	{
-		inline constexpr REL::ID GetEventSource{ 0 };  // 133630
+		inline constexpr REL::ID GetEventSource{ 86875 };
 	}
 
 	namespace HourPassed::Event
@@ -1436,6 +1460,11 @@ namespace RE::ID
 		inline constexpr REL::ID ShutdownInputSingletons{ 99491 };
 	}
 
+	namespace MaterialDB
+	{
+		inline constexpr REL::ID FindMaterialID{ 129165 };
+	}
+
 	namespace MenuControls
 	{
 		inline constexpr REL::ID Singleton{ 938076 };
@@ -1501,8 +1530,9 @@ namespace RE::ID
 	{
 		// 1.16.244, osf-re ui.message_box. Names describe the recovered roles.
 		inline constexpr REL::ID Singleton{ 938019 };          // pointer slot, RVA 0x61DE720
-		inline constexpr REL::ID ShowOneButton{ 114231 };       // RVA 0x1ED62B0; consumes the request
-		inline constexpr REL::ID RequestStringAssign{ 36345 }; // RVA 0x2D31D0; inline/heap string
+		inline constexpr REL::ID CreateMessageBox{ 114231 };   // RVA 0x1ED62B0; consumes the request
+		inline constexpr REL::ID ShowOneButton{ CreateMessageBox };
+		inline constexpr REL::ID RequestStringAssign{ BSStringT::Assign }; // RVA 0x2D31D0; inline/heap string
 		inline constexpr REL::ID RequestDestroy{ 43998 };      // RVA 0x4DF060; three strings + callback
 	}
 
@@ -1632,6 +1662,14 @@ namespace RE::ID
 	namespace NiMatrix3
 	{
 		inline constexpr REL::ID ToEulerAnglesXYZ{ 0 };  // 210095
+	}
+
+	namespace Pathing
+	{
+		inline constexpr REL::ID CreatePathingLocation{ 71889 };  // acquires the location's pathing-space reference
+		inline constexpr REL::ID FindTriangleForLocation{ 133636 };
+		inline constexpr REL::ID Manager{ 937453 };
+		inline constexpr REL::ID RebaseOffsetTable{ 944493 };
 	}
 
 	namespace PauseMenu
@@ -2214,6 +2252,15 @@ namespace RE::ID
 		inline constexpr REL::ID GetEventSource{ 0 };  // 141821
 	}
 
+	namespace ShipCruise
+	{
+		inline constexpr REL::ID CanActivate{ 1016255 };
+		inline constexpr REL::ID CurrentCourse{ 1141339 };
+		inline constexpr REL::ID IsActive{ 1016812 };
+		inline constexpr REL::ID SetCourse{ 1016246 };
+		inline constexpr REL::ID Start{ 1016257 };
+	}
+
 	namespace ShipHudTarget
 	{
 		inline constexpr REL::ID Set{ 97892 };
@@ -2247,7 +2294,7 @@ namespace RE::ID
 
 	namespace ShowSubtitleEvent::Event
 	{
-		inline constexpr REL::ID GetEventSource{ 0 };  // 133631
+		inline constexpr REL::ID GetEventSource{ 86874 };
 	}
 
 	namespace SkillsMenu_Accept
@@ -2532,6 +2579,11 @@ namespace RE::ID
 		inline constexpr REL::ID RegisterNativeFunction{ 0 };  // 187274
 	}
 
+	namespace TakeoffMenu_CloseMenu
+	{
+		inline constexpr REL::ID GetEventSource{ 93872 };  // 1.16.244 RVA 1678C50 ("Get Up"); osf-re ui.takeoff_menu
+	}
+
 	namespace TakeoffMenu_ExitShip
 	{
 		inline constexpr REL::ID GetEventSource{ 93873 };  // 1.16.244: RVA 1678CF0; native ExitShip round-trip verified 2026-10-21
@@ -2586,7 +2638,7 @@ namespace RE::ID
 
 	namespace TESActorActivatedRefEvent
 	{
-		inline constexpr REL::ID GetEventSource{ 0 };  // 107139
+		inline constexpr REL::ID GetEventSource{ 838217 };  // 1.16.244 event source global (not a getter)
 	}
 
 	namespace TESActorBaseData
@@ -2781,15 +2833,16 @@ namespace RE::ID
 		inline constexpr REL::ID GetLinkedRef{ 0 };  // 107578
 		inline constexpr REL::ID GetLock{ 0 };       // 107581
 		inline constexpr REL::ID GetParentWorldSpace{ 63417 };
+		inline constexpr REL::ID GetPathingPosition{ 63394 };
 		inline constexpr REL::ID GetScale{ 0 };  // 106658
 		inline constexpr REL::ID GetSpaceship{ 119881 };
+		inline constexpr REL::ID GetSpaceshipExitMarker{ 119957 };  // 1.16.244 RVA 2121570; osf-re ui.takeoff_menu
 		inline constexpr REL::ID GetSpaceshipParentDock{ 0 };  // 174134
 		inline constexpr REL::ID GetSpaceshipPilot{ 119876 };
-		inline constexpr REL::ID GetValue{ 0 };  // 107605
+		inline constexpr REL::ID GetValue{ 64271 };  // 107605
 		inline constexpr REL::ID HasKeyword{ 42794 };
 		inline constexpr REL::ID IsCrimeToActivate{ 0 };  // 106755
 		inline constexpr REL::ID IsInSpace{ 63482 };
-		inline constexpr REL::ID IsInSpaceship{ 119881 };
 		inline constexpr REL::ID IsObjectEquipped{ 0 };  // 106991
 		inline constexpr REL::ID IsSpaceshipDocked{ 120230 };
 		inline constexpr REL::ID IsSpaceshipLanded{ 119909 };
@@ -2808,7 +2861,8 @@ namespace RE::ID
 
 	namespace TESQuest
 	{
-		inline constexpr REL::ID IsStageDone{ 0 };  // 112585
+		inline constexpr REL::ID FindAliasIndex{ 68420 };  // 1.16.244; caller holds aliasLock
+		inline constexpr REL::ID IsStageDone{ 0 };       // 112585
 	}
 
 	namespace TESQuestRewardEvent

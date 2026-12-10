@@ -41,6 +41,8 @@ namespace RE::BSResource
 	public:
 		[[nodiscard]] bool operator==(const ID&) const noexcept = default;
 
+		[[nodiscard]] static ID FromPath(const char* a_path);
+
 		// members
 		std::uint32_t dir = 0;  // 8
 	};

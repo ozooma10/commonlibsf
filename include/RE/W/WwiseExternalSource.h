@@ -193,13 +193,17 @@ namespace RE::BGSAudio
 			ExecuteActionOnPlayingID(AkActionOnEventType::kStop, in_playingID, in_uTransitionDuration, in_eFadeCurve);
 		}
 
-		// Stops every voice currently playing on a game object (AkGameObjectID). NOTE: all OSF posts ride
-		// the shared player object 2, so StopAll(2) would cut EVERY OSF voice — use ExecuteActionOnPlayingID
-		// for per-voice replace; StopAll is only useful with per-slot game objects. Static-proven (150401).
-		static AKRESULT StopAll(AkGameObjectID a_gameObject)
+		static AKRESULT RegisterGameObj(AkGameObjectID a_gameObject)
 		{
-			using func_t = AKRESULT (*)(AkGameObjectID);
-			static REL::Relocation<func_t> func{ ID::AkSoundEngine::StopAll };
+			using func_t = decltype(&AkSoundEngine::RegisterGameObj);
+			static REL::Relocation<func_t> func{ ID::AkSoundEngine::RegisterGameObj };
+			return func(a_gameObject);
+		}
+
+		static AKRESULT UnregisterGameObj(AkGameObjectID a_gameObject)
+		{
+			using func_t = decltype(&AkSoundEngine::UnregisterGameObj);
+			static REL::Relocation<func_t> func{ ID::AkSoundEngine::UnregisterGameObj };
 			return func(a_gameObject);
 		}
 	};
