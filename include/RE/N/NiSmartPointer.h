@@ -52,9 +52,7 @@ namespace RE
 		NiPointer& operator=(const NiPointer& a_rhs)
 		{
 			if (this != std::addressof(a_rhs)) {
-				TryDetach();
-				_ptr = a_rhs._ptr;
-				TryAttach();
+				reset(a_rhs._ptr);
 			}
 			return *this;
 		}
@@ -63,17 +61,17 @@ namespace RE
 		NiPointer& operator=(const NiPointer<Y>& a_rhs)
 			requires(std::convertible_to<Y*, element_type*>)
 		{
-			TryDetach();
-			_ptr = static_cast<element_type*>(a_rhs._ptr);
-			TryAttach();
+			reset(a_rhs._ptr);
 			return *this;
 		}
 
 		NiPointer& operator=(NiPointer&& a_rhs) noexcept
 		{
 			if (this != std::addressof(a_rhs)) {
-				TryDetach();
-				_ptr = std::exchange(a_rhs._ptr, nullptr);
+				auto* const prev = std::exchange(_ptr, std::exchange(a_rhs._ptr, nullptr));
+				if (prev) {
+					prev->DecRefCount();
+				}
 			}
 			return *this;
 		}
@@ -82,8 +80,10 @@ namespace RE
 		NiPointer& operator=(NiPointer<Y>&& a_rhs) noexcept
 			requires(std::convertible_to<Y*, element_type*>)
 		{
-			TryDetach();
-			_ptr = std::exchange(a_rhs._ptr, nullptr);
+			auto* const prev = std::exchange(_ptr, static_cast<element_type*>(std::exchange(a_rhs._ptr, nullptr)));
+			if (prev) {
+				prev->DecRefCount();
+			}
 			return *this;
 		}
 
@@ -93,10 +93,14 @@ namespace RE
 		void reset(Y* a_ptr)
 			requires(std::convertible_to<Y*, element_type*>)
 		{
-			if (_ptr != a_ptr) {
-				TryDetach();
-				_ptr = static_cast<element_type*>(a_ptr);
+			auto* const next = static_cast<element_type*>(a_ptr);
+			if (_ptr != next) {
+				auto* const prev = _ptr;
+				_ptr = next;
 				TryAttach();
+				if (prev) {
+					prev->DecRefCount();
+				}
 			}
 		}
 
@@ -129,9 +133,8 @@ namespace RE
 
 		void TryDetach()
 		{
-			if (_ptr) {
-				_ptr->DecRefCount();
-				_ptr = nullptr;
+			if (auto* const prev = std::exchange(_ptr, nullptr)) {
+				prev->DecRefCount();
 			}
 		}
 
