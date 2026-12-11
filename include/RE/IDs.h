@@ -2694,7 +2694,7 @@ namespace RE::ID
 
 	namespace TESForm
 	{
-		inline constexpr REL::ID DecExternalRefCount{ 0 };  // 34165
+		inline constexpr REL::ID DecExternalRefCount{ 38743 };
 		inline constexpr REL::ID DecRefCount{ 38742 };
 		inline constexpr REL::ID LookupByID{ 47401 };
 		inline constexpr REL::ID LookupByEditorID{ 47403 };
