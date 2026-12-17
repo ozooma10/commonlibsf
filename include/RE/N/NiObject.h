@@ -25,8 +25,8 @@ namespace RE
 		virtual void*       Unk6() { return nullptr; }
 		virtual BSFadeNode* GetAsFadeNode() { return nullptr; }  // 07 - BSFadeNode returns this (ID 37610)
 		virtual void*       Unk8() { return nullptr; }
-		virtual NiAVObject* GetAsBSGeometry() { return nullptr; }
-		virtual void*       Unk10() { return nullptr; }
+		virtual NiAVObject* GetAsBSGeometry() { return nullptr; }    // 09 (+0x48)
+		virtual NiAVObject* GetAsGeometryNode() { return nullptr; }  // 10 (+0x50) - BSGeometry returns this; used by ID 69662 before UpdateFaceCustomizationTexturesNode
 		virtual void*       Unk11() { return nullptr; }
 		virtual void*       Unk12() { return nullptr; }
 		virtual void*       Unk13() { return nullptr; }

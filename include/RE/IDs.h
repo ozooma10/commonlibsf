@@ -337,6 +337,20 @@ namespace RE::ID
 		inline constexpr REL::ID EyeColorCategory{ 886315 };
 	}
 
+	namespace BSFaceGenUtils
+	{
+		// 1.16.244 face-texture compositing and UpdateFaceCustomizationTexturesNode bindings.
+		inline constexpr REL::ID CompositeOutputCtor{ 69637 };
+		inline constexpr REL::ID CompositeRequestsDtor{ 40952 };
+		inline constexpr REL::ID SubmitFaceTextureComposite{ 69597 };
+		inline constexpr REL::ID IsFaceTextureCompositeReady{ 69633 };
+		inline constexpr REL::ID FinalizeFaceTextureComposite{ 69634 };
+		inline constexpr REL::ID FaceTextureNames{ 910759 };
+		inline constexpr REL::ID CurrentFaceTextures{ 910760 };
+		inline constexpr REL::ID PublicationBusy{ 1141378 };
+		inline constexpr REL::ID UpdateFaceCustomizationTexturesNodeCtor{ 40881 };
+	}
+
 	namespace BSGeometry
 	{
 		inline constexpr REL::ID SetMaterial{ 147289 };
@@ -436,6 +450,14 @@ namespace RE::ID
 	namespace BSResource
 	{
 		inline constexpr REL::ID MakeIDFromPath{ 137049 };
+
+		namespace Server
+		{
+			// 1.16.244 render-graph / resource server queue used by UpdateFaceCustomizationTexturesNode (ID 1015376).
+			inline constexpr REL::ID Manager{ 944382 };       // pointer to manager; queue sits at (*Manager + 0x10)
+			inline constexpr REL::ID AllocateNode{ 137322 };  // void*(Queue*, size_t)
+			inline constexpr REL::ID EnqueueNode{ 137332 };   // void(Queue*, Ticket*, NodeBase*)
+		}
 	}
 
 	namespace BSResourceNiBinaryStream
@@ -1044,6 +1066,9 @@ namespace RE::ID
 		// to the render graph; GPU readback + encode + file write happen engine-side. Runtime-proven
 		// on 1.16.244 (OSF RE module ui.menu3d_paperdoll, 2026-07-02).
 		inline constexpr REL::ID CaptureFrameToFile{ 39202 };
+		// Renderer update queue monotonic cursors (54145 advances published, 54146 advances consumed).
+		inline constexpr REL::ID PublishedCursor{ 821725 };
+		inline constexpr REL::ID ConsumedCursor{ 821728 };
 	}
 
 	namespace CreationRendererPrivate::CommandContext
@@ -2781,6 +2806,7 @@ namespace RE::ID
 		inline constexpr REL::ID CopyAppearance{ 68122 };  // 1.16.244 (target, source, bool sourceIsPlayer); third ABI arg proven at 0x140CD8DF0
 		inline constexpr REL::ID DeriveGeneticParentAppearance{ 68123 };
 		inline constexpr REL::ID EnsureFacialBoneGroup{ 68212 };
+		inline constexpr REL::ID GetHeadPart{ 68105 };  // 1.16.244 RVA CD5F50; BGSHeadPart*(TESNPC*, std::uint32_t type)
 		inline constexpr REL::ID RemoveAVMData{ 68088 };
 		inline constexpr REL::ID ScalarDeletingDestructor{ 68093 };
 		inline constexpr REL::ID SetAVMData{ 68087 };

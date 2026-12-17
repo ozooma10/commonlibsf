@@ -136,6 +136,13 @@ namespace RE
 			return npcClass;
 		}
 
+		[[nodiscard]] BGSHeadPart* GetHeadPart(std::uint32_t a_type)
+		{
+			using func_t = decltype(&TESNPC::GetHeadPart);
+			static REL::Relocation<func_t> func{ ID::TESNPC::GetHeadPart };
+			return func(this, a_type);
+		}
+
 		[[nodiscard]] TESRace* GetRace() const
 		{
 			return formRace;

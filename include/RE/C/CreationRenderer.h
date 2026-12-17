@@ -4,6 +4,9 @@
 #include "REX/W32/DXGI.h"
 #include "REX/W32/DXGI_2.h"
 
+#include <atomic>
+#include <cstdint>
+
 namespace RE::CreationRendererPrivate
 {
 	// NAMING / EVIDENCE. Starfield's renderer is Creation Engine 2's
@@ -329,5 +332,22 @@ namespace RE::CreationRendererPrivate
 	inline CommandContext* GraphContext::GetOpenCommandContext() const noexcept
 	{
 		return batch ? batch->cachedContext : nullptr;
+	}
+}
+
+namespace RE::CreationRenderer
+{
+	// Renderer update queue monotonic cursors (54145 advances published,
+	// 54146 advances consumed; proven on Starfield 1.16.244).
+	[[nodiscard]] inline std::uint64_t ReadPublishedCursor() noexcept
+	{
+		static REL::Relocation<std::uint64_t*> cursor{ ID::CreationRenderer::PublishedCursor };
+		return std::atomic_ref(*cursor.get()).load(std::memory_order_acquire);
+	}
+
+	[[nodiscard]] inline std::uint64_t ReadConsumedCursor() noexcept
+	{
+		static REL::Relocation<std::uint64_t*> cursor{ ID::CreationRenderer::ConsumedCursor };
+		return std::atomic_ref(*cursor.get()).load(std::memory_order_acquire);
 	}
 }
