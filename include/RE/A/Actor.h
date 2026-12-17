@@ -466,6 +466,44 @@ namespace RE
 			func(this, a_index);
 		}
 
+		bool ApplyObjectTemplate(const void* a_keyword = nullptr, bool a_arg2 = true)
+		{
+			using func_t = decltype(&Actor::ApplyObjectTemplate);
+			static REL::Relocation<func_t> func{ ID::Actor::ApplyObjectTemplate };
+			return func(this, a_keyword, a_arg2);
+		}
+
+		void FinalizeMenu3D(bool a_set) const
+		{
+			using func_t = void (*)(const Actor*, std::uint8_t);
+			static REL::Relocation<func_t> func{ ID::Actor::FinalizeMenu3D };
+			func(this, static_cast<std::uint8_t>(a_set ? 1 : 0));
+		}
+
+		[[nodiscard]] std::uint8_t GetLoadState() const noexcept
+		{
+			return static_cast<std::uint8_t>(actorState2 & 7u);
+		}
+
+		void SetLoadState(std::uint8_t a_state) noexcept
+		{
+			actorState2 = (actorState2 & ~7u) | (a_state & 7u);
+		}
+
+		void InitFromNPC(TESNPC* a_npc, bool a_arg2)
+		{
+			using func_t = void (*)(Actor*, TESNPC*, std::uint8_t);
+			static REL::Relocation<func_t> func{ ID::Actor::InitFromNPC };
+			func(this, a_npc, static_cast<std::uint8_t>(a_arg2 ? 1 : 0));
+		}
+
+		void InitInventory(bool a_arg1, bool a_arg2)
+		{
+			using func_t = decltype(&Actor::InitInventory);
+			static REL::Relocation<func_t> func{ ID::Actor::InitInventory };
+			func(this, a_arg1, a_arg2);
+		}
+
 		void RefreshAppearance(bool a_arg1, std::uint32_t a_flags, bool a_changeRace)
 		{
 			using func_t = decltype(&Actor::RefreshAppearance);
@@ -590,6 +628,7 @@ namespace RE
 		std::uint64_t                                     unk518;                   // 518
 		std::uint8_t                                      unk520[88];               // 520
 	};
+	static_assert(offsetof(Actor, actorState2) == 0xFC);
 	static_assert(sizeof(Actor) == 0x578);
 
 	class MenuActor :
@@ -599,5 +638,14 @@ namespace RE
 		SF_RTTI_VTABLE(MenuActor);
 
 		virtual ~MenuActor() override;  // 00
+
+		// members
+		std::byte     pad578[0x08];          // 578
+		std::uint32_t visibleApparelMask;    // 580 - 5-bit apparel visibility mask currently applied (osf-re ui.menu3d_paperdoll)
+		std::uint32_t requestedApparelMask;  // 584 - target 5-bit mask consumed by MenuPaperDoll::Update
+		std::byte     pad588[0x08];          // 588
 	};
+	static_assert(offsetof(MenuActor, visibleApparelMask) == 0x580);
+	static_assert(offsetof(MenuActor, requestedApparelMask) == 0x584);
+	static_assert(sizeof(MenuActor) == 0x590);
 }

@@ -16,11 +16,15 @@ namespace RE::ID
 	{
 		inline constexpr REL::ID AddToFaction{ 100961 };       // 1.16.244 (Skyrim RELOCATION_ID(36678,37686)); osf-re gameplay.actor_faction_taxonomy
 		inline constexpr REL::ID ApplyApparelVisibility{ 100540 };  // 1.16.244 RVA 18E6770; osf-re gameplay.actor_equipment
+		inline constexpr REL::ID ApplyObjectTemplate{ 41662 };      // 1.16.244 RVA 443930; applies TESBoundObject template items to an Actor
 		inline constexpr REL::ID EquipItem{ 101349 };     // add-if-missing equip; 1.16.244 0x1963F20 / 1.16.242 0x1966A60 (osf-re gameplay.actor_equipment)
 		inline constexpr REL::ID EvaluatePackage{ 0 };    // 150640
+		inline constexpr REL::ID FinalizeMenu3D{ 1015336 };         // 1.16.244 RVA C5F050; sets/clears boolFlags2 bit 12 (MenuActor 3D finalize)
 		inline constexpr REL::ID GetActorKnowledge{ 0 };  // 150669
 		inline constexpr REL::ID GetAimPitch{ 101068 };  // 1.16.244 static + owned runtime; osf-re gameplay.projectile_launch
 		inline constexpr REL::ID GetFactionRank{ 100950 };     // 1.16.244; osf-re gameplay.actor_faction_taxonomy
+		inline constexpr REL::ID InitFromNPC{ 100449 };             // 1.16.244 RVA 18D8950; initializes actor from base TESNPC (osf-re ui.menu3d_paperdoll)
+		inline constexpr REL::ID InitInventory{ 101312 };           // 1.16.244 RVA 195DCC0; populates inventory/outfits from base TESNPC
 		inline constexpr REL::ID IsHostileToActor{ 100890 };  // 1.16.244 (was 0//150777 = a scalar-deleting dtor); osf-re gameplay.actor_faction_taxonomy
 		inline constexpr REL::ID IsJumping{ 0 };          // 150985
 		inline constexpr REL::ID IsOverEncumbered{ 0 };   // 150999
@@ -38,10 +42,11 @@ namespace RE::ID
 
 	namespace AIProcess
 	{
-		inline constexpr REL::ID SetAimTarget{ 102220 };    // 1.16.244 static + owned runtime; osf-re gameplay.projectile_launch
-		inline constexpr REL::ID ClearAimTarget{ 102221 };  // Removes deferred target too; same proof.
-		inline constexpr REL::ID SetLookTarget{ 102223 };   // .244 native priority/handle reservation; gameplay.projectile_launch
-		inline constexpr REL::ID ClearLookTarget{ 102225 }; // Matching-priority release; same proof.
+		inline constexpr REL::ID DrainQueuedEquips{ 102390 };  // 1.16.244 RVA 19FA5D0; flushes queued equipment/morph updates on actor
+		inline constexpr REL::ID SetAimTarget{ 102220 };       // 1.16.244 static + owned runtime; osf-re gameplay.projectile_launch
+		inline constexpr REL::ID ClearAimTarget{ 102221 };     // Removes deferred target too; same proof.
+		inline constexpr REL::ID SetLookTarget{ 102223 };      // .244 native priority/handle reservation; gameplay.projectile_launch
+		inline constexpr REL::ID ClearLookTarget{ 102225 };    // Matching-priority release; same proof.
 	}
 
 	namespace ActorUtils
@@ -161,6 +166,11 @@ namespace RE::ID
 	namespace BGSCellGridLoadEvent
 	{
 		inline constexpr REL::ID GetEventSource{ 0 };  // 107087
+	}
+
+	namespace BGSDefaultObject
+	{
+		inline constexpr REL::ID MenuContainerPaperDollRenderCell{ 909458 };  // 1.16.244 static BGSDefaultObject record (osf-re ui.menu3d_paperdoll)
 	}
 
 	namespace BGSDefaultObjectManager
@@ -415,6 +425,11 @@ namespace RE::ID
 		inline constexpr REL::ID MakeLogFilename{ 0 };    // 184826
 		inline constexpr REL::ID WriteData{ 0 };          // 184832
 		inline constexpr REL::ID WriteEntry{ 0 };         // 184833
+	}
+
+	namespace BSMenu3D::Scene
+	{
+		inline constexpr REL::ID Refresh{ 130596 };  // 1.16.244 RVA 2550E60; state-3 per-frame scene refresh (osf-re ui.menu3d_paperdoll)
 	}
 
 	namespace BSNonReentrantSpinLock
@@ -1349,6 +1364,9 @@ namespace RE::ID
 		// Byte-vector reallocation/insert specialization used by PauseMenu's
 		// initializer at 0x141668C60 on 1.16.244. Receives the vector, not IMenu.
 		inline constexpr REL::ID ReallocateInputContexts{ 121667 };  // 0x1421EA260
+		// BSMenu3D::Scene shared_ptr array helpers (operate on IMenu::scenes at +0x98).
+		inline constexpr REL::ID PushScene{ 44195 };                 // 1.16.244 RVA 4EBDD0
+		inline constexpr REL::ID ClearScenes{ 91357 };               // 1.16.244 RVA 15D7F30
 	}
 
 	namespace INIPrefSettingCollection
@@ -1529,6 +1547,16 @@ namespace RE::ID
 		// 1.16.242: no standalone GetThreadScrapHeap exists; the TLS getter is inlined engine-wide
 		inline constexpr REL::ID CreateThreadScrapHeap{ 123806 };
 		inline constexpr REL::ID ScrapHeapTlsIndex{ 952578 };
+	}
+
+	namespace MenuPaperDoll
+	{
+		// 1.16.244 MenuPaperDoll lifecycle & actor-preview pipeline (osf-re ui.menu3d_paperdoll).
+		inline constexpr REL::ID ctor{ 91208 };                 // RVA 15CB280
+		inline constexpr REL::ID UpdateClearColor{ 91212 };     // RVA 15CB5C0
+		inline constexpr REL::ID Update{ 91213 };               // RVA 15CB6E0
+		inline constexpr REL::ID CreateMenuActor{ 91215 };      // RVA 15CC220
+		inline constexpr REL::ID CopyPlayerInventory{ 91216 };  // RVA 15CC640
 	}
 
 	namespace MenuTopicManager
@@ -2838,6 +2866,11 @@ namespace RE::ID
 	namespace TESObjectARMO
 	{
 		inline constexpr REL::ID CanUseArmor{ 0 };  // 103501
+	}
+
+	namespace TESObjectCELL
+	{
+		inline constexpr REL::ID ShouldAttachRef{ 62690 };  // 1.16.244 RVA AF12C0; bool(TESObjectCELL*, TESObjectREFR*)
 	}
 
 	namespace TESObjectLoadedEvent

@@ -91,6 +91,12 @@ namespace RE
 		[[nodiscard]] bool IsAttached() const noexcept { return cellState == CELL_STATE::kAttached; }
 		[[nodiscard]] bool IsExterior() const noexcept { return !IsInterior(); }
 		[[nodiscard]] bool IsInterior() const noexcept { return cellFlags.any(Flag::kInterior); }
+		[[nodiscard]] bool ShouldAttachRef(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&TESObjectCELL::ShouldAttachRef);
+			static REL::Relocation<func_t> func{ ID::TESObjectCELL::ShouldAttachRef };
+			return func(this, a_ref);
+		}
 		[[nodiscard]] bool UsesPlanetGravity() const noexcept { return cellFlags.any(Flag::kUsePlanetGravity); }
 
 		void ForEachReference(std::function<BSContainer::ForEachResult(const NiPointer<TESObjectREFR>&)> a_callback) const

@@ -2,6 +2,7 @@
 
 #include "RE/B/BSFixedString.h"
 #include "RE/B/BSInputEventUser.h"
+#include "RE/B/BSMenu3D.h"
 #include "RE/B/BSTEvent.h"
 #include "RE/C/ControlMap.h"
 #include "RE/S/SWFToCodeFunctionHandler.h"
@@ -46,6 +47,17 @@ namespace RE
 		static_assert(offsetof(InputContextStorage, end) == 0x08);
 		static_assert(offsetof(InputContextStorage, capacityEnd) == 0x10);
 		static_assert(std::is_trivially_destructible_v<InputContextStorage>);
+
+		// Native BSTArray<std::shared_ptr<BSMenu3D::Scene>> storage owned by IMenu.
+		// Keep trivially destructible so IMenu::~IMenu (ID::IMenu::dtor) releases it once.
+		struct SceneStorage
+		{
+			std::uint32_t             size;      // 00
+			std::uint32_t             capacity;  // 04
+			BSMenu3D::SceneSharedPtr* data;      // 08
+		};
+		static_assert(sizeof(SceneStorage) == 0x10);
+		static_assert(std::is_trivially_destructible_v<SceneStorage>);
 
 		// Named bit semantics checked on 1.16.244 through static analysis and
 		// runtime probes; evidence in docs/imenu.md and context_repo ui.menu_*. NOTE: this
@@ -257,14 +269,27 @@ namespace RE
 		// Optional registration-time check for the native growth routine.
 		[[nodiscard]] static bool IsInputContextAppendSupported();
 
+		void PushScene(const BSMenu3D::SceneSharedPtr& a_scene)
+		{
+			using func_t = void (*)(SceneStorage*, const BSMenu3D::SceneSharedPtr*);
+			static REL::Relocation<func_t> func{ ID::IMenu::PushScene };
+			func(&scenes, &a_scene);
+		}
+
+		void ClearScenes()
+		{
+			using func_t = void (*)(SceneStorage*);
+			static REL::Relocation<func_t> func{ ID::IMenu::ClearScenes };
+			func(&scenes);
+		}
+
 		SF_SCALEFORM_HEAP_REDEFINE_NEW(IMenu);
 
 		// members
 		Scaleform::GFx::Value                 menuObj;       // 058
 		Scaleform::Ptr<Scaleform::GFx::Movie> uiMovie;       // 088
 		std::uint64_t                         unk090;        // 090
-		std::uint64_t                         unk098;        // 098
-		std::uint64_t                         unk0A0;        // 0A0
+		SceneStorage                          scenes;        // 098 - BSTArray<std::shared_ptr<BSMenu3D::Scene>>
 		std::uint32_t                         unk0A8;        // 0A8
 		std::uint32_t                         unk0AC;        // 0AC
 		BSFixedString                         menuName;      // 0B0
@@ -292,6 +317,7 @@ namespace RE
 		std::uint64_t                         unk130;        // 130
 	};
 	static_assert(offsetof(IMenu, uiMovie) == 0x088);
+	static_assert(offsetof(IMenu, scenes) == 0x098);
 	static_assert(offsetof(IMenu, menuName) == 0x0B0);
 	static_assert(offsetof(IMenu, flags) == 0x0C0);
 	static_assert(offsetof(IMenu, inputContextsChanged) == 0x0D1);

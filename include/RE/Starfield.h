@@ -221,6 +221,7 @@
 #include "RE/B/BSKeyboardDevice.h"
 #include "RE/B/BSLock.h"
 #include "RE/B/BSLog.h"
+#include "RE/B/BSMenu3D.h"
 #include "RE/B/BSModelNode.h"
 #include "RE/B/BSPauseRequester.h"
 #include "RE/B/BSPointerHandle.h"

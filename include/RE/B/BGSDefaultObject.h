@@ -13,6 +13,12 @@ namespace RE
 
 		~BGSDefaultObject() override;  // 00
 
+		[[nodiscard]] static BGSDefaultObject* GetMenuContainerPaperDollRenderCell() noexcept
+		{
+			static REL::Relocation<BGSDefaultObject*> record{ ID::BGSDefaultObject::MenuContainerPaperDollRenderCell };
+			return record.get();
+		}
+
 		// members
 		BGSEditorID                        formEditorID;  // 30
 		TESForm*                           object;        // 40

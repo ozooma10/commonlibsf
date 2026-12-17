@@ -154,7 +154,8 @@ namespace RE
 		std::uint32_t                     apparelVisibilityMask;              // 570 - Actor::ComputeApparelVisibilityMask result, applied by Actor::ApplyApparelVisibility
 		std::byte                         pad574[0xC];                        // 574
 		std::int16_t                      animActionSuccess;                  // 580
-		std::byte                         pad582[0x7];                        // 582
+		std::uint16_t                     appearanceDirtyFlags;               // 582 - bit 2 (0x4) marks headpart/facegen dirty for Actor::UpdateAppearance
+		std::byte                         pad584[0x5];                        // 584
 		bool                              aimingTarget;                       // 589
 		bool                              doneClothesChange;                  // 58A
 		std::byte                         pad58B[0x6];                        // 58B
@@ -181,6 +182,7 @@ namespace RE
 	static_assert(offsetof(MiddleHighProcessData, deferredKill) == 0x508);
 	static_assert(offsetof(MiddleHighProcessData, apparelVisibilityMask) == 0x570);
 	static_assert(offsetof(MiddleHighProcessData, animActionSuccess) == 0x580);
+	static_assert(offsetof(MiddleHighProcessData, appearanceDirtyFlags) == 0x582);
 	static_assert(offsetof(MiddleHighProcessData, doneClothesChange) == 0x58A);
 	static_assert(offsetof(MiddleHighProcessData, playedBeginIdles) == 0x591);
 	static_assert(offsetof(MiddleHighProcessData, calcLight) == 0x59A);
@@ -210,6 +212,13 @@ namespace RE
 	class AIProcess
 	{
 	public:
+		void DrainQueuedEquips(Actor* a_actor)
+		{
+			using func_t = decltype(&AIProcess::DrainQueuedEquips);
+			static REL::Relocation<func_t> func{ ID::AIProcess::DrainQueuedEquips };
+			func(this, a_actor);
+		}
+
 		// Descriptive names. Native world-space input to AimAtLocation; copies
 		// the point, retains no caller pointer. Call on the actor's process on
 		// the engine thread, with valid middleHigh and an exclusively owned target.

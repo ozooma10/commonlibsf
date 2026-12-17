@@ -10,9 +10,21 @@ namespace RE
 	class BGSObjectInstance
 	{
 	public:
+		BGSObjectInstance() = default;
+
 		BGSObjectInstance(TESForm* a_object, TBO_InstanceData* a_instanceData)
 		{
 			ctor(a_object, a_instanceData);
+		}
+
+		[[nodiscard]] static BGSObjectInstance FromExisting(
+			TESForm*                          a_object,
+			BSTSmartPointer<TBO_InstanceData> a_instanceData) noexcept
+		{
+			BGSObjectInstance result{};
+			result.object = a_object;
+			result.instanceData = std::move(a_instanceData);
+			return result;
 		}
 
 		// members
