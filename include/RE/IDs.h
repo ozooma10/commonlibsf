@@ -1210,7 +1210,8 @@ namespace RE::ID
 
 	namespace ExtraDataList
 	{
-		inline constexpr REL::ID HasQuestObjectAlias{ 45044 };  // 83336
+		inline constexpr REL::ID GetConfiguredLeveledBase{ 44957 };  // 1.16.244 RVA 51A7A0; reads ExtraLeveledCreature (0x2B)+0x18 under m_extraRWLock
+		inline constexpr REL::ID HasQuestObjectAlias{ 45044 };       // 83336
 	}
 
 	namespace FavoritesMenu_AssignQuickkey
@@ -1251,6 +1252,11 @@ namespace RE::ID
 	{
 		inline constexpr REL::ID OnAddedToMenuStack{ 93620 };          // 0x141667080 — proven vtable override on 1.16.244
 		inline constexpr REL::ID OnRemovedFromMenuStack{ 93621 };      // 0x1416670c0 — proven vtable override on 1.16.244
+	}
+
+	namespace GameResetEvent
+	{
+		inline constexpr REL::ID GetEventSource{ 99638 };  // 1.16.244 RVA 18A2BB0; BSTGlobalEvent::EventSource<GameResetEvent>
 	}
 
 	namespace GameScript

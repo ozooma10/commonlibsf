@@ -8,9 +8,11 @@ namespace RE
 	{
 	public:
 		// members
-		std::uint32_t bipedObjectSlots;  // 0
+		// Starfield 1.16.244 BGSBipedObjectForm::Load (0x1405BE684) reads 8 bytes
+		// for 'BO64' directly into this+0x08 (high bits 35..37 are skin pieces).
+		std::uint64_t bipedObjectSlots;  // 0
 	};
-	static_assert(sizeof(BIPED_MODEL) == 0x4);
+	static_assert(sizeof(BIPED_MODEL) == 0x8);
 
 	class BGSBipedObjectForm : public BaseFormComponent
 	{

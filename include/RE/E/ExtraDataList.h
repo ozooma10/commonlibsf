@@ -7,6 +7,8 @@
 
 namespace RE
 {
+	class TESBoundObject;
+
 	class BaseExtraList
 	{
 	public:
@@ -75,6 +77,13 @@ namespace RE
 		[[nodiscard]] T* GetByType() const noexcept
 		{
 			return static_cast<T*>(GetByType(T::EXTRADATATYPE));
+		}
+
+		[[nodiscard]] TESBoundObject* GetConfiguredLeveledBase()
+		{
+			using func_t = decltype(&ExtraDataList::GetConfiguredLeveledBase);
+			static REL::Relocation<func_t> func{ ID::ExtraDataList::GetConfiguredLeveledBase };
+			return func(this);
 		}
 
 		[[nodiscard]] bool HasQuestObjectAlias() const

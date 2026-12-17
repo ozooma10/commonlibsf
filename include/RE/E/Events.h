@@ -1379,6 +1379,20 @@ namespace RE
 		static_assert(sizeof(FirstThirdPersonSwitch::Event) == 0x8);
 	};
 
+	struct GameResetEvent
+	{
+		[[nodiscard]] static BSTEventSource<GameResetEvent>* GetEventSource()
+		{
+			using func_t = decltype(&GameResetEvent::GetEventSource);
+			static REL::Relocation<func_t> func{ ID::GameResetEvent::GetEventSource };
+			return func();
+		}
+
+		// members
+		bool fullReset;  // 00
+	};
+	static_assert(sizeof(GameResetEvent) == 0x1);
+
 	struct HideSubtitleEvent
 	{
 		struct Event

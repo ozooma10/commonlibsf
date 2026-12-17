@@ -98,6 +98,7 @@ namespace RE
 		std::uint64_t                          unk368;         // 368
 		std::uint64_t                          unk370;         // 370
 	};
+	static_assert(offsetof(TESObjectARMO, bipedModelData) == 0x208);
 	static_assert(offsetof(TESObjectARMO, formEditorID) == 0x280);
 	static_assert(offsetof(TESObjectARMO, instanceData) == 0x290);
 	static_assert(offsetof(TESObjectARMO, modelArray) == 0x310);
