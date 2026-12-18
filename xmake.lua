@@ -40,6 +40,13 @@ target("commonlibsf", function()
     set_pcxxheader("include/SFSE/Impl/PCH.h")
 end)
 
+target("commonlibsf-entry-point-tests", function()
+    set_kind("binary")
+    set_default(false)
+    add_deps("commonlibsf")
+    add_files("tests/entry_point_tests.cpp")
+end)
+
 target("commonlibsf-control-map-tests", function()
     set_kind("binary")
     set_default(false)

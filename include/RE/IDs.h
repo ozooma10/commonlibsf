@@ -1713,6 +1713,11 @@ namespace RE::ID
 		inline constexpr REL::ID GetEventSource{ 0 };  // 139654
 	}
 
+	namespace MonocleUIDataModel
+	{
+		inline constexpr REL::ID ProcessPickRefUpdate{ 90501 };  // 1.16.244 RVA 1598EA0, sink +0x28, slot 1
+	}
+
 	namespace NiCamera
 	{
 		inline constexpr REL::ID WorldToScreenInternal{ 0 };  // 210415

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "SFSE/Impl/PCH.h"
+#include "RE/EntryPoints.h"
 
 #include "RE/A/AIProcess.h"
 #include "RE/A/AITimeStamp.h"
