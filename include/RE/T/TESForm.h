@@ -147,7 +147,7 @@ namespace RE
 
 		std::uint64_t DecExternalRefCount() const
 		{
-			using func_t = decltype(&TESForm::DecRefCount);
+			using func_t = decltype(&TESForm::DecExternalRefCount);
 			static REL::Relocation<func_t> func{ ID::TESForm::DecExternalRefCount };
 			return func(this);
 		}

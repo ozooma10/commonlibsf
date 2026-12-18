@@ -9,21 +9,24 @@ namespace RE
 	public:
 		SF_RTTI(TESFormRefCount);
 
-		enum
+		// Three 21-bit counts start at bits 0, 21 and 43. Bit 42 marks destruction.
+		enum : std::uint64_t
 		{
-			kRefCountMask = 0x3FFFFF,
+			kRefCountMask = 0x1FFFFF,
+			kExternalRefCountIncrement = (1ULL << 21) | (1ULL << 43),
+			kRefCountIncrement = kExternalRefCountIncrement | 1,
 		};
 
 		std::uint64_t IncExternalRefCount() const
 		{
 			REX::TAtomicRef myRefCount{ refCount };
-			return (myRefCount += 0x400000) + 0x400000;
+			return myRefCount += kExternalRefCountIncrement;
 		}
 
 		std::uint64_t IncRefCount() const
 		{
 			REX::TAtomicRef myRefCount{ refCount };
-			return ++myRefCount;
+			return myRefCount += kRefCountIncrement;
 		}
 
 		[[nodiscard]] std::uint64_t QRefCount() const
